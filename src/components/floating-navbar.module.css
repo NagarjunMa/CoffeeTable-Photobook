@@ -1,0 +1,126 @@
+.floating {
+  --dock-duration: 420ms;
+  --dock-ease: cubic-bezier(0.3, 0.9, 0.1, 1);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto minmax(74px, 1fr);
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: var(--nav);
+  margin-inline: auto;
+  padding-inline: max(var(--gut), calc((100% - 1280px) / 2));
+  color: var(--foreground);
+  background-color: var(--background);
+  border-radius: 0;
+  transition: inline-size var(--dock-duration) var(--dock-ease),
+    padding-inline var(--dock-duration) var(--dock-ease),
+    border-radius var(--dock-duration) var(--dock-ease),
+    transform var(--dock-duration) var(--dock-ease),
+    min-block-size var(--dock-duration) var(--dock-ease),
+    background-color var(--dock-duration) var(--dock-ease),
+    color var(--dock-duration) var(--dock-ease);
+}
+
+.floating[data-docked] .bar {
+  --portfolio-logo-width: 44px;
+  --portfolio-logo-height: 44px;
+  --portfolio-wordmark-opacity: 0;
+  --portfolio-mark-opacity: 1;
+  inline-size: min(352px, calc(100% - 24px));
+  min-block-size: 56px;
+  padding-inline: 8px;
+  transform: translateY(12px);
+  border-radius: 999px;
+  color: var(--p-inv-ink);
+  background-color: color-mix(in srgb, var(--p-inv-bg) 90%, transparent);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+.floating .bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  pointer-events: auto;
+}
+
+.floating a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.floating > a {
+  pointer-events: auto;
+}
+
+.floating .bar .brand {
+  justify-self: start;
+}
+
+.brand :global(.portfolio-logo) {
+  transition: inline-size var(--dock-duration) var(--dock-ease),
+    block-size var(--dock-duration) var(--dock-ease);
+}
+
+.brand :global(.portfolio-logo) > span {
+  transition: opacity 240ms var(--dock-ease);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: gap var(--dock-duration) var(--dock-ease);
+}
+
+.floating[data-docked] .links {
+  gap: 12px;
+}
+
+.floating .bar .contact {
+  justify-self: end;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.floating .bar .contact:hover {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+@media (max-width: 600px) {
+  .bar {
+    padding-inline: 16px;
+  }
+
+  .links {
+    gap: 10px;
+  }
+
+  .floating[data-docked] .links {
+    gap: 10px;
+  }
+
+  .floating .bar .contact {
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .brand :global(.portfolio-logo),
+  .brand :global(.portfolio-logo) > span,
+  .links {
+    transition: none;
+  }
+}

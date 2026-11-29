@@ -16,6 +16,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       };
     });
     await page.goto("/#work");
+    await expect(page.locator(".portfolio-intro")).toBeHidden();
     await page.getByRole("navigation", { name: "Destination contents" }).getByRole("link", { name: "Tigers", exact: true }).focus();
     let release!: () => void;
     const pending = new Promise<void>(resolve => { release = resolve; });
@@ -49,6 +50,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
 test("loading can be cancelled and late photographs never reopen the old book", async ({ page }) => {
   await page.goto("/#work");
+  await expect(page.locator(".portfolio-intro")).toBeHidden();
   await page.getByRole("navigation", { name: "Destination contents" }).getByRole("link", { name: "Tigers", exact: true }).focus();
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
@@ -74,6 +76,7 @@ test("failed preview photographs offer retry before revealing the book", async (
   let failed = true;
   await page.route("**/api/photographs/**", route => failed ? route.fulfill({ status: 503 }) : route.fallback());
   await page.goto("/#work");
+  await expect(page.locator(".portfolio-intro")).toBeHidden();
   await page.getByRole("navigation", { name: "Destination contents" }).getByRole("link", { name: "Tigers", exact: true }).focus();
   await page.getByRole("button", { name: "Preview Tigers photobook" }).click();
   const card = page.getByRole("dialog");
@@ -91,6 +94,7 @@ test("a slow preview offers a deliberate continue and keeps cancellation availab
   const pending = new Promise<void>(resolve => { release = resolve; });
   await page.route("**/api/photographs/**", async route => { await pending; await route.fallback(); });
   await page.goto("/#work", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".portfolio-intro")).toBeHidden();
   await page.getByRole("navigation", { name: "Destination contents" }).getByRole("link", { name: "Tigers", exact: true }).focus();
   await page.clock.install();
   try {

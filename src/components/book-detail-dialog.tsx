@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ArrowUpRight, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
 import type { CSSProperties, RefObject } from "react";
 import type { Collection } from "@/data/types";
@@ -22,7 +22,7 @@ export function BookDetailDialog({ collection, opener, onClose }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const animation = useRef<gsap.core.Timeline | null>(null);
   const closing = useRef(false);
-  const book = bookPresentation(collection);
+  const book = useMemo(() => bookPresentation(collection), [collection]);
   const [phase, setPhase] = useState<"loading" | "slow" | "failed" | "ready">(book.cover ? "loading" : "ready");
   const [attempt, setAttempt] = useState(0);
   const preparing = phase !== "ready";

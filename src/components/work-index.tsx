@@ -1,38 +1,47 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { MouseEvent, PointerEvent } from "react";
 import { collections } from "@/data/collections";
 import { bookPresentation } from "@/lib/photobook-presentation";
 import { BookDetailDialog } from "@/components/book-detail-dialog";
-import { Skiper54 } from "@/components/ui/skiper-ui/skiper54";
-
-gsap.registerPlugin(useGSAP);
+import { PortfolioPhoto } from "@/components/portfolio-photo";
+import "./hover-index.css";
 
 const volumes = collections.map(collection => ({ collection, ...bookPresentation(collection) }));
-const bounded = (index: number) => ((index % collections.length) + collections.length) % collections.length;
+const bounded = (index: number) => ((index % volumes.length) + volumes.length) % volumes.length;
 
 export function WorkIndex() {
   const section = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const [detail, setDetail] = useState<number | null>(null);
-  const current = collections[active];
-  const selectedBook = volumes[active];
-  const choose = useCallback((index: number) => setActive(bounded(index)), []);
+  const [shown, setShown] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null });
+  const selected = volumes[active];
 
-  const open = useCallback((index: number, trigger: HTMLElement) => {
-    const next = bounded(index);
+  const reveal = useCallback((index: number) => {
+    if (index === active) {
+      setShown(previous => previous.current === index ? previous : { current: index, previous: previous.current });
+    }
+  }, [active]);
+
+  useEffect(() => {
+    const image = frame.current?.querySelector<HTMLImageElement>(`[data-preview-index="${active}"] img`);
+    if (image && !image.complete) return;
+    const update = requestAnimationFrame(() => reveal(active));
+    return () => cancelAnimationFrame(update);
+  }, [active, reveal]);
+
+  const open = (index: number, trigger: HTMLElement) => {
     opener.current = trigger;
-    setActive(next);
-    setDetail(next);
-    history.pushState(history.state, "", `#city-${collections[next].slug}`);
-  }, []);
+    setActive(index);
+    setDetail(index);
+    history.pushState(history.state, "", `#city-${collections[index].slug}`);
+  };
 
   const close = useCallback(() => {
     setDetail(null);
@@ -44,7 +53,7 @@ export function WorkIndex() {
       const index = collections.findIndex(item => `#city-${item.slug}` === location.hash);
       if (index < 0) { setDetail(null); return; }
       opener.current = links.current[index];
-      choose(index);
+      setActive(index);
       setDetail(index);
       section.current?.scrollIntoView({ block: "start", behavior: "instant" });
       window.dispatchEvent(new CustomEvent("portfolio:navigate", { detail: { top: window.scrollY } }));
@@ -53,59 +62,81 @@ export function WorkIndex() {
     window.addEventListener("popstate", restore);
     window.addEventListener("hashchange", restore);
     return () => { window.removeEventListener("popstate", restore); window.removeEventListener("hashchange", restore); };
-  }, [choose]);
+  }, []);
 
-  useGSAP(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(".photobook-selection-copy > *", { y: 14, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.05, ease: "expo.out", overwrite: true,
-      });
+  function moveLens(event: PointerEvent<HTMLElement>) {
+    const first = links.current[0];
+    if (event.pointerType === "touch" || !first) return;
+    const row = first.getBoundingClientRect();
+    const cursor = (event.clientY - row.top) / row.height - 0.5;
+    links.current.forEach((link, index) => {
+      const proximity = Math.max(0, 1 - Math.abs(index - cursor) / 2);
+      link?.style.setProperty("--index-light", `${Math.pow(proximity, 2) * 100}%`);
     });
-    return () => media.revert();
-  }, { scope: section, dependencies: [active], revertOnUpdate: true });
+  }
 
-  function onContents(event: MouseEvent<HTMLAnchorElement>, index: number) {
+  function onDestinationClick(event: MouseEvent<HTMLAnchorElement>, index: number) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     open(index, event.currentTarget);
   }
 
-  return <section id="work" ref={section} className="photobook-library" aria-label="Destination books">
-    <div className="wrap library-content">
-    <header className="library-heading">
-      <h2 className="font-display">Photobooks<span aria-hidden="true">.</span></h2>
-      <p>Eight collections from my travels and time in the wild.</p>
-    </header>
-    <Skiper54 items={volumes} selectedIndex={active} onSelect={choose} onOpen={open} />
-    <div className="photobook-selection">
-      <div className="photobook-selection-copy" aria-live="polite" aria-atomic="true">
-        <h3 className="font-display">{current.title}</h3>
-        <p>{current.location} <span aria-hidden="true">/</span> {selectedBook.count}</p>
+  return <section id="work" ref={section} className="photobook-library hover-index" aria-labelledby="photobooks-heading">
+    <div className="wrap">
+      <h2 id="photobooks-heading">Photobooks</h2>
+      <div className="hover-index-layout">
+        <nav className="hover-index-list" aria-label="Destination contents" onPointerMove={moveLens} onPointerLeave={() => {
+          links.current.forEach(link => link?.style.removeProperty("--index-light"));
+        }} onKeyDown={event => {
+          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const from = links.current.indexOf(document.activeElement as HTMLAnchorElement);
+          const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+          const next = event.key === "Home" ? 0 : event.key === "End" ? volumes.length - 1 : bounded((from >= 0 ? from : active) + step);
+          links.current[next]?.focus();
+        }}>
+          {volumes.map(({collection}, index) => <Link
+            key={collection.slug}
+            id={`city-${collection.slug}`}
+            ref={element => { links.current[index] = element; }}
+            href={`/series/${collection.slug}`}
+            aria-current={active === index ? "location" : undefined}
+            onPointerEnter={event => { if (event.pointerType !== "touch") setActive(index); }}
+            onFocus={() => setActive(index)}
+            onClick={event => onDestinationClick(event, index)}
+          >{collection.title}<ArrowUpRight size={19} aria-hidden="true" /></Link>)}
+        </nav>
+        <div className="hover-index-preview">
+          <div className="hover-index-frame" ref={frame} data-wipe={shown.previous !== null && shown.current < shown.previous ? "up" : "down"}>
+            {volumes.map(({collection, cover}, index) => {
+              const current = shown.current === index;
+              return <div key={collection.slug} className="hover-index-photo" data-preview-index={index}
+                data-current={current || undefined} data-previous={shown.previous === index || undefined}
+                data-wipe={current && shown.previous !== null || undefined} inert={!current}>
+                {cover
+                  ? <PortfolioPhoto photo={cover} sizes="(min-width: 1440px) 680px, (min-width: 768px) 52vw, 92vw"
+                      onLoad={() => reveal(index)} onError={() => reveal(index)} />
+                  : <p>Photographs in preparation</p>}
+              </div>;
+            })}
+          </div>
+          <div className="photobook-selection">
+            <div className="photobook-selection-copy">
+              <h3>{selected.collection.title}</h3>
+              <p>{selected.count}</p>
+            </div>
+            <div className="hover-index-actions">
+              <button type="button" className="hover-index-open" aria-label={`Preview ${selected.collection.title} photobook`} onClick={event => open(active, event.currentTarget)}>
+                Preview photobook <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+              <div className="hover-index-step" role="group" aria-label="Browse photobooks">
+                <button type="button" aria-label="Previous photobook" onClick={() => setActive(index => bounded(index - 1))}><ArrowLeft size={17} aria-hidden="true" /></button>
+                <button type="button" aria-label="Next photobook" onClick={() => setActive(index => bounded(index + 1))}><ArrowRight size={17} aria-hidden="true" /></button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <button className="photobook-inspect" type="button" onClick={event => open(active, event.currentTarget)} aria-label={`Preview ${current.title} photobook`}>
-        Preview photobook <ArrowUpRight size={20} aria-hidden="true" />
-      </button>
-      <div className="photobook-controls" role="group" aria-label="Browse photobooks">
-        <span className="font-mono-custom photobook-position">{String(active + 1).padStart(2, "0")} <span>/ {String(collections.length).padStart(2, "0")}</span></span>
-        <button type="button" aria-label="Previous photobook" onClick={() => setActive(index => bounded(index - 1))}><ArrowLeft size={22} aria-hidden="true" /></button>
-        <button type="button" aria-label="Next photobook" onClick={() => setActive(index => bounded(index + 1))}><ArrowRight size={22} aria-hidden="true" /></button>
-      </div>
-    </div>
-    <div className="photobook-index-footer">
-      <p className="photobook-gesture-hint"><MoveHorizontal size={16} aria-hidden="true" />Drag to browse. Select a book to open.</p>
-      <nav className="photobook-contents" aria-label="Destination contents" onKeyDown={event => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        const from = links.current.indexOf(document.activeElement as HTMLAnchorElement);
-        const next = event.key === "Home" ? 0 : event.key === "End" ? collections.length - 1 : bounded((from >= 0 ? from : active) + (event.key === "ArrowRight" ? 1 : -1));
-        choose(next);
-        links.current[next]?.focus();
-      }}>
-        {collections.map((collection, index) => <Link key={collection.slug} id={`city-${collection.slug}`} ref={element => { links.current[index] = element; }} href={`/series/${collection.slug}`} aria-current={active === index ? "location" : undefined} onFocus={() => choose(index)} onClick={event => onContents(event, index)}>{collection.title}</Link>)}
-      </nav>
-    </div>
-    <a className="carousel-credit" href="https://skiper-ui.com/v1/skiper54" target="_blank" rel="noreferrer">Carousel inspired by Skiper UI <ArrowUpRight size={12} aria-hidden="true" /></a>
     </div>
     {detail !== null && <BookDetailDialog key={collections[detail].slug} collection={collections[detail]} opener={opener} onClose={close} />}
   </section>;

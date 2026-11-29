@@ -48,6 +48,7 @@ test("Bhutan uses the selected cover while retaining its full synced gallery", (
   assert.equal(bhutan.mapPosterDesktop?.src, "/map-posters/bhutan-desktop.png");
   assert.equal(bhutan.mapPosterMobile?.src, "/map-posters/bhutan-mobile.png");
   const html = render(bhutan);
+  assert.match(html, /<p class="destination-location">Bhutan<\/p>/);
   assert.match(html, /alt="A white and red monastery/);
   assert.doesNotMatch(html, /<figcaption/);
   assert.match(html, /21 photographs/);
@@ -70,13 +71,15 @@ test("a collection with only an authored note gives that note a reading section"
   assert.doesNotMatch(story, /My first visit/);
 });
 
-test("a full introduction survives a distinct index blurb and separate personal experience", () => {
-  const note = "The complete introduction belongs in the photobook opening.";
+test("the introduction appears only in the story alongside the personal experience", () => {
+  const note = "The complete introduction belongs in the photobook story.";
   const html = render({ ...base, note, indexNote: "A short index blurb.", experience: {
     title: "A first visit", paragraphs: ["My separate account of the visit."],
   }, images: [photo], coverImages: [photo] });
-  assert.ok(html.slice(0, html.indexOf("</article>")).includes(note));
-  assert.match(html, /My separate account of the visit/);
+  assert.ok(!html.slice(0, html.indexOf("</article>")).includes(note));
+  const story = html.slice(html.indexOf('class="personal-story"'), html.indexOf('class="collection-gallery"'));
+  assert.ok(story.includes(note));
+  assert.match(story, /My separate account of the visit/);
 });
 
 test("a single photograph renders one gallery frame with intrinsic uncropped dimensions", () => {

@@ -1,0 +1,92 @@
+.portfolio-intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  touch-action: none;
+  color: #f2f2ef;
+  --intro-disc-radius: clamp(60px, 6vw, 105px);
+  --intro-margin: clamp(20px, 2.8vw, 48px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.portfolio-intro-active,
+  .portfolio-intro-active body {
+    overflow: hidden;
+  }
+
+  .portfolio-intro-active .portfolio-intro {
+    display: block;
+  }
+
+  .portfolio-intro-active #portfolio-content {
+    interactivity: inert;
+  }
+}
+
+#portfolio-content {
+  display: contents;
+}
+
+.portfolio-intro-scene {
+  --intro-mask-alpha: 1;
+  --intro-reveal: 0;
+  --intro-edge: calc(var(--intro-disc-radius) * (1 - var(--intro-reveal)) + 101% * var(--intro-reveal));
+  position: absolute;
+  inset: 0;
+  background: #121212;
+  mask-image: radial-gradient(circle, rgb(0 0 0 / var(--intro-mask-alpha)) var(--intro-edge), #000 var(--intro-edge));
+}
+
+.portfolio-intro-goo,
+.portfolio-intro-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.portfolio-intro-goo {
+  width: calc(var(--intro-disc-radius) * 11);
+  max-width: none;
+  fill: currentColor;
+}
+
+.portfolio-intro-mark {
+  --portfolio-mark-width: calc(var(--intro-disc-radius) * 1.16);
+  color: #121212;
+  opacity: 0;
+}
+
+.portfolio-intro-counter {
+  --intro-travel: 0;
+  position: absolute;
+  left: calc(var(--intro-margin) + (100% - var(--intro-margin) * 2) * var(--intro-travel));
+  bottom: calc(var(--intro-margin) - 0.12em);
+  display: flex;
+  transform: translateX(calc(-0.56em - 1.12em * var(--intro-travel)));
+  font-family: var(--font-portfolio), Arial, sans-serif;
+  font-size: clamp(72px, 10vw, 176px);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-intro-digit {
+  display: block;
+  width: 0.56em;
+  height: 1em;
+  overflow: hidden;
+}
+
+.portfolio-intro-strip,
+.portfolio-intro-strip > span {
+  display: block;
+}
+
+.portfolio-intro-strip > span {
+  height: 1em;
+  text-align: right;
+  letter-spacing: -0.04em;
+}
