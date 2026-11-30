@@ -63,19 +63,22 @@ export async function prepareWebMaster(source: Buffer) {
       await rm(temporary, { recursive: true, force: true });
     }
   }
-  const result = await sharp(source).rotate()
-    .resize({ width: 4096, height: 4096, fit: "inside", withoutEnlargement: true })
-    .withIccProfile("srgb")
-    .withExif({ IFD0: {
-      Artist: "Nagarjun Mallesh",
-      Copyright: "Copyright Nagarjun Mallesh. All rights reserved.",
-    } })
-    .jpeg({ quality: 96, chromaSubsampling: "4:4:4", mozjpeg: true })
-    .toBuffer({ resolveWithObject: true });
-  if (result.data.length >= 10_000_000) {
-    throw new Error("Web master exceeds Cloudflare's 10 MB upload limit. Export this photograph as a high-quality JPEG under 10 MB.");
+  for (let edge = 4096; edge > 0; ) {
+    const result = await sharp(source).rotate()
+      .resize({ width: edge, height: edge, fit: "inside", withoutEnlargement: true })
+      .withIccProfile("srgb")
+      .withExif({ IFD0: {
+        Artist: "Nagarjun Mallesh",
+        Copyright: "Copyright Nagarjun Mallesh. All rights reserved.",
+      } })
+      .jpeg({ quality: 96, chromaSubsampling: "4:4:4", mozjpeg: true })
+      .toBuffer({ resolveWithObject: true });
+    if (result.data.length < 10_000_000) return result;
+    // Estimate the next edge from pixel area and leave room for encoding variation.
+    const actualEdge = Math.max(result.info.width, result.info.height);
+    edge = Math.floor(actualEdge * Math.sqrt(9_500_000 / result.data.length));
   }
-  return result;
+  throw new Error("Could not produce a web master under Cloudflare's 10 MB upload limit.");
 }
 
 export async function createCloudflarePublisher(root: string, request = cloudflareRequest) {

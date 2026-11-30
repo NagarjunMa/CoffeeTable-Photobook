@@ -143,8 +143,9 @@ test("stable IDs are exact and whitespace cannot collapse distinct override keys
   }).success, false);
 });
 
-test("checked-in editorial accounts for all 151 images without fabricating approvals", () => {
+test("checked-in editorial accounts for every synced image without fabricating approvals", () => {
   const parsed = editorialSchema.parse(local);
+  const newBooks = new Set(["kashmir", "somanthpur", "bryce-national-park", "ring-of-kerry"]);
   let drafts = 0;
   let blocked = 0;
   let approved = 0;
@@ -158,14 +159,14 @@ test("checked-in editorial accounts for all 151 images without fabricating appro
       else if (image.reviewStatus === "blocked") blocked++;
       else {
         approved++;
-        assert.equal(source.slug, "bhutan");
-        assert.equal(id, "1xC3W8hW7kt-JxfklT6dE4dtZVyoK4NTQ");
+        assert.ok(source.slug === "bhutan" || newBooks.has(source.slug));
+        assert.deepEqual(entry.coverIds, [id]);
       }
     }
   }
   assert.equal(drafts, 41);
-  assert.equal(blocked, 109);
-  assert.equal(approved, 1);
+  assert.equal(blocked, 208);
+  assert.equal(approved, 5);
   const warnings: string[] = [];
   const resolved = applyEditorialOverrides(generated as Collection[], local,
     { warn: (message) => warnings.push(message) });
@@ -174,11 +175,11 @@ test("checked-in editorial accounts for all 151 images without fabricating appro
     const entry = parsed.collections[source.sourceFolderId];
     assert.equal(result.note,
       entry.reviewStatus === "approved" && entry.note !== undefined ? entry.note : source.note);
-    if (source.slug === "bhutan") {
+    if (source.slug === "bhutan" || newBooks.has(source.slug)) {
       const changed = result.images.filter((photo, index) =>
         JSON.stringify(photo) !== JSON.stringify(source.images[index]));
-      assert.deepEqual(changed.map((photo) => photo.id), ["1xC3W8hW7kt-JxfklT6dE4dtZVyoK4NTQ"]);
-      assert.match(changed[0].alt, /monastery with golden roofs/);
+      assert.deepEqual(changed.map((photo) => photo.id), entry.coverIds);
+      if (source.slug === "bhutan") assert.match(changed[0].alt, /monastery with golden roofs/);
       assert.deepEqual(result.coverImages, changed);
     } else {
       // Publishing collection copy must not approve unrelated image drafts.
@@ -189,7 +190,7 @@ test("checked-in editorial accounts for all 151 images without fabricating appro
       const selectedCover = source.images.find((photo) => photo.id === "1wjpYvZEcuq3QDoE6pALOfrbFPixjkacr");
       assert.ok(selectedCover);
       assert.deepEqual(result.coverImages, [selectedCover]);
-    } else if (source.slug !== "bhutan") {
+    } else if (source.slug !== "bhutan" && !newBooks.has(source.slug)) {
       assert.deepEqual(result.coverImages, source.coverImages);
     }
   }

@@ -1764,5 +1764,1163 @@
         "orientation": "portrait"
       }
     ]
+  },
+  {
+    "title": "Kashmir",
+    "slug": "kashmir",
+    "location": "Kashmir",
+    "year": "Field Notes",
+    "note": "A field study from Kashmir, gathered as a quiet sequence of images and memory.",
+    "sourceFolderId": "1YtNqO8EIBjlR-MogTlOriTb4tdX97o0r",
+    "coverImages": [
+      {
+        "id": "1fcuARvutiSiXNCQWIn_C62s7aapXG4ak",
+        "fileName": "DSC07249.jpg",
+        "alt": "DSC07249",
+        "src": "/api/photographs/06a3305d-666f-4069-f958-5423f2a30601/gallery",
+        "cloudflareImageId": "06a3305d-666f-4069-f958-5423f2a30601",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1WihILFlUwujzdCnVMUh7QS005WGRBYGT",
+        "fileName": "DSC07308.jpg",
+        "alt": "DSC07308",
+        "src": "/api/photographs/ebb4ee1e-77d6-4a37-dea6-bf2c041e6901/gallery",
+        "cloudflareImageId": "ebb4ee1e-77d6-4a37-dea6-bf2c041e6901",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      }
+    ],
+    "images": [
+      {
+        "id": "1fcuARvutiSiXNCQWIn_C62s7aapXG4ak",
+        "fileName": "DSC07249.jpg",
+        "alt": "DSC07249",
+        "src": "/api/photographs/06a3305d-666f-4069-f958-5423f2a30601/gallery",
+        "cloudflareImageId": "06a3305d-666f-4069-f958-5423f2a30601",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1WihILFlUwujzdCnVMUh7QS005WGRBYGT",
+        "fileName": "DSC07308.jpg",
+        "alt": "DSC07308",
+        "src": "/api/photographs/ebb4ee1e-77d6-4a37-dea6-bf2c041e6901/gallery",
+        "cloudflareImageId": "ebb4ee1e-77d6-4a37-dea6-bf2c041e6901",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1Ane-YxkQx28hmaJ3nO5S_9pCFuxEz8lB",
+        "fileName": "DSC07320.jpg",
+        "alt": "DSC07320",
+        "src": "/api/photographs/9f24c85f-0b26-4e2a-b460-a8ddc3bfb501/gallery",
+        "cloudflareImageId": "9f24c85f-0b26-4e2a-b460-a8ddc3bfb501",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1AyzxCCSjZopoQpA_1ZprtcAqmJVqg1K2",
+        "fileName": "DSC07337.jpg",
+        "alt": "DSC07337",
+        "src": "/api/photographs/207b4d16-5f31-472f-e0d9-febb88c5e801/gallery",
+        "cloudflareImageId": "207b4d16-5f31-472f-e0d9-febb88c5e801",
+        "width": 2304,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1sHoNmkmKR2ioDg0B12SL4UVmM10nyXB4",
+        "fileName": "DSC07347.jpg",
+        "alt": "DSC07347",
+        "src": "/api/photographs/84955ce6-2d0b-4f8a-00b7-1d96d2761501/gallery",
+        "cloudflareImageId": "84955ce6-2d0b-4f8a-00b7-1d96d2761501",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1-tY_lGendbExOlf7rIDGBTy2wOIO39o5",
+        "fileName": "DSC07552.jpg",
+        "alt": "DSC07552",
+        "src": "/api/photographs/5246d91d-da0f-45ba-d56f-596d9fecf201/gallery",
+        "cloudflareImageId": "5246d91d-da0f-45ba-d56f-596d9fecf201",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1UulPPRfaEZv-yDIrL3idTd3j0lVxIxVn",
+        "fileName": "DSC07601.jpg",
+        "alt": "DSC07601",
+        "src": "/api/photographs/6e678415-48bb-4ab2-fd33-683b23786d01/gallery",
+        "cloudflareImageId": "6e678415-48bb-4ab2-fd33-683b23786d01",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1UQifuWf8Uhwr6-pKci_FCTwtbiJRxcUA",
+        "fileName": "DSC07608.jpg",
+        "alt": "DSC07608",
+        "src": "/api/photographs/b0e075ff-5cf9-4be3-38ac-79249baa5e01/gallery",
+        "cloudflareImageId": "b0e075ff-5cf9-4be3-38ac-79249baa5e01",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1jHa025RuiPaFicBlSCbYz-hkFCnBewAL",
+        "fileName": "DSC07879.jpg",
+        "alt": "DSC07879",
+        "src": "/api/photographs/cffb0d68-9df7-4595-32c3-b8e7df896c01/gallery",
+        "cloudflareImageId": "cffb0d68-9df7-4595-32c3-b8e7df896c01",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1bBuhRMgAtze2B6uQ9J4y1BhsTTZcTtyK",
+        "fileName": "DSC08022.jpg",
+        "alt": "DSC08022",
+        "src": "/api/photographs/450cc6d6-a0a4-4cf1-61b5-dfaa15c6bf01/gallery",
+        "cloudflareImageId": "450cc6d6-a0a4-4cf1-61b5-dfaa15c6bf01",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1P8wvv1sG15jMAKmqVkjUZh2O_FhjEgHM",
+        "fileName": "DSC08026.jpg",
+        "alt": "DSC08026",
+        "src": "/api/photographs/66c51388-bdf3-4cbc-0c44-62e81f590e01/gallery",
+        "cloudflareImageId": "66c51388-bdf3-4cbc-0c44-62e81f590e01",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1eS5jD54_eZszNgoFcUlokdzl9oT6yWhI",
+        "fileName": "DSC08083.jpg",
+        "alt": "DSC08083",
+        "src": "/api/photographs/b488857b-ff45-4071-3336-c4824b473801/gallery",
+        "cloudflareImageId": "b488857b-ff45-4071-3336-c4824b473801",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1MgZVvmKNK1K8q4vv0lLf-FyDrac6u0Kk",
+        "fileName": "DSC08510.jpg",
+        "alt": "DSC08510",
+        "src": "/api/photographs/747547e6-4123-43ce-7209-78a6dce55901/gallery",
+        "cloudflareImageId": "747547e6-4123-43ce-7209-78a6dce55901",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "11WvSOgqzw0uL1wJa2zQWnMGyj6OmoE00",
+        "fileName": "DSC08517.jpg",
+        "alt": "DSC08517",
+        "src": "/api/photographs/fcc48424-58da-40cb-33ce-d1f1fa2fda01/gallery",
+        "cloudflareImageId": "fcc48424-58da-40cb-33ce-d1f1fa2fda01",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1I9RUcjKz7B94WZjfSMZMBdROmtKgtjA1",
+        "fileName": "DSC08519.jpg",
+        "alt": "DSC08519",
+        "src": "/api/photographs/4d0e897b-dca1-4bf3-4f28-b7ce17396401/gallery",
+        "cloudflareImageId": "4d0e897b-dca1-4bf3-4f28-b7ce17396401",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1XBXd9asP1rgh5sIPDdysIBtKvICU6EZr",
+        "fileName": "DSC08524.jpg",
+        "alt": "DSC08524",
+        "src": "/api/photographs/b284e699-5c0f-409e-8193-6421a216d201/gallery",
+        "cloudflareImageId": "b284e699-5c0f-409e-8193-6421a216d201",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "17UH0lzGKw324WVMj-gD6-2PketHNi_xT",
+        "fileName": "DSC08528.jpg",
+        "alt": "DSC08528",
+        "src": "/api/photographs/39ec571d-2a64-4df9-ab5e-003bf569d801/gallery",
+        "cloudflareImageId": "39ec571d-2a64-4df9-ab5e-003bf569d801",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1ssHQ6NP3_aQw4Iv61D6kS46HRxq3n0WS",
+        "fileName": "DSC08532.jpg",
+        "alt": "DSC08532",
+        "src": "/api/photographs/d29c6e90-05b8-453a-5777-785cd94f4601/gallery",
+        "cloudflareImageId": "d29c6e90-05b8-453a-5777-785cd94f4601",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1D9jWDCq49BgJwC-Vv_nK_95-7qg_9Uyy",
+        "fileName": "DSC08533.jpg",
+        "alt": "DSC08533",
+        "src": "/api/photographs/1c9f036c-b7df-4afb-7054-283ae03cf201/gallery",
+        "cloudflareImageId": "1c9f036c-b7df-4afb-7054-283ae03cf201",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "10swK0YDp7jM0dIGllPev0spwa06vcaMj",
+        "fileName": "DSC08538.jpg",
+        "alt": "DSC08538",
+        "src": "/api/photographs/c37744b1-91ed-49fc-d350-258eca3a6901/gallery",
+        "cloudflareImageId": "c37744b1-91ed-49fc-d350-258eca3a6901",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "110pxQG7JDs0zNyRCkMbCMJyfMAtbHTLj",
+        "fileName": "DSC08597-2.jpg",
+        "alt": "DSC08597 2",
+        "src": "/api/photographs/74d331c6-0ba6-45a3-ca6c-77e9a7ff0801/gallery",
+        "cloudflareImageId": "74d331c6-0ba6-45a3-ca6c-77e9a7ff0801",
+        "width": 4096,
+        "height": 2304,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1vdAcy9ZuiAZuo7WU-SqvRDeJUOIug1av",
+        "fileName": "DSC08597.jpg",
+        "alt": "DSC08597",
+        "src": "/api/photographs/228628aa-247b-4d14-518d-f2eb2a466d01/gallery",
+        "cloudflareImageId": "228628aa-247b-4d14-518d-f2eb2a466d01",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1JCL1Vq9stc-6nTSkAKEsx5bVvpEfphH6",
+        "fileName": "IMG_9258.jpg",
+        "alt": "IMG 9258",
+        "src": "/api/photographs/285c34cf-dbff-4735-5de5-b8ac80a45b01/gallery",
+        "cloudflareImageId": "285c34cf-dbff-4735-5de5-b8ac80a45b01",
+        "width": 2327,
+        "height": 2909,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1b5cJXLPMi7ENnrIHVBDKczX3poZK-whY",
+        "fileName": "IMG_9314.jpg",
+        "alt": "IMG 9314",
+        "src": "/api/photographs/4e46f510-34df-4386-3920-13748ea2d001/gallery",
+        "cloudflareImageId": "4e46f510-34df-4386-3920-13748ea2d001",
+        "width": 2663,
+        "height": 3329,
+        "orientation": "portrait"
+      }
+    ]
+  },
+  {
+    "title": "somanthpur",
+    "slug": "somanthpur",
+    "location": "somanthpur",
+    "year": "Field Notes",
+    "note": "A field study from somanthpur, gathered as a quiet sequence of images and memory.",
+    "sourceFolderId": "1d7FKdCB9R_o7qNalBOHOqB13XYNKssdB",
+    "coverImages": [
+      {
+        "id": "1w2bDLd-jWkrRXxUVkaw_qW04Sq09ePlH",
+        "fileName": "DSC00744.jpg",
+        "alt": "DSC00744",
+        "src": "/api/photographs/359e58e7-36b6-483a-21b7-f01c88c66301/gallery",
+        "cloudflareImageId": "359e58e7-36b6-483a-21b7-f01c88c66301",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1ypjjO9GBbkMjEAkiLN9bYQAHkpLpval0",
+        "fileName": "DSC00757.jpg",
+        "alt": "DSC00757",
+        "src": "/api/photographs/2d9f2770-faab-47ed-8660-59db26906201/gallery",
+        "cloudflareImageId": "2d9f2770-faab-47ed-8660-59db26906201",
+        "width": 2910,
+        "height": 3637,
+        "orientation": "portrait"
+      }
+    ],
+    "images": [
+      {
+        "id": "1w2bDLd-jWkrRXxUVkaw_qW04Sq09ePlH",
+        "fileName": "DSC00744.jpg",
+        "alt": "DSC00744",
+        "src": "/api/photographs/359e58e7-36b6-483a-21b7-f01c88c66301/gallery",
+        "cloudflareImageId": "359e58e7-36b6-483a-21b7-f01c88c66301",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1ypjjO9GBbkMjEAkiLN9bYQAHkpLpval0",
+        "fileName": "DSC00757.jpg",
+        "alt": "DSC00757",
+        "src": "/api/photographs/2d9f2770-faab-47ed-8660-59db26906201/gallery",
+        "cloudflareImageId": "2d9f2770-faab-47ed-8660-59db26906201",
+        "width": 2910,
+        "height": 3637,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1B8WbelOhVAxY0-CGvirAgj9PQDfnwxuo",
+        "fileName": "DSC00759.jpg",
+        "alt": "DSC00759",
+        "src": "/api/photographs/e45db714-ca9c-408d-1d7a-cbbe583d1f01/gallery",
+        "cloudflareImageId": "e45db714-ca9c-408d-1d7a-cbbe583d1f01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1FWRm6xu_46uUmgtr4qmxC1O84X87KN81",
+        "fileName": "DSC00761.jpg",
+        "alt": "DSC00761",
+        "src": "/api/photographs/07131a2b-1492-4d48-3831-9e932838fd01/gallery",
+        "cloudflareImageId": "07131a2b-1492-4d48-3831-9e932838fd01",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "14L_2fU2RMOaUY4VuXEsMChtaRBFOp1V2",
+        "fileName": "DSC00763.jpg",
+        "alt": "DSC00763",
+        "src": "/api/photographs/9fc06ae1-ab57-42f0-d25c-50f93cb6af01/gallery",
+        "cloudflareImageId": "9fc06ae1-ab57-42f0-d25c-50f93cb6af01",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1BqYEYDdd8jIwCpHjKA8CeyuMmncMa5YK",
+        "fileName": "DSC00766.jpg",
+        "alt": "DSC00766",
+        "src": "/api/photographs/f72ff595-0959-456e-c2d2-2347a9d98301/gallery",
+        "cloudflareImageId": "f72ff595-0959-456e-c2d2-2347a9d98301",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "12YhahwqmfVyf9wftDtVBHn-1AJasMgxd",
+        "fileName": "DSC00771.jpg",
+        "alt": "DSC00771",
+        "src": "/api/photographs/22fbcc7d-9e5e-4081-638c-952fe43a8c01/gallery",
+        "cloudflareImageId": "22fbcc7d-9e5e-4081-638c-952fe43a8c01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1sFBYG_WIftgBfAEY-rWMlPR1pCjU8y8g",
+        "fileName": "DSC00773.jpg",
+        "alt": "DSC00773",
+        "src": "/api/photographs/9fa59884-855f-4402-af31-8b8726054d01/gallery",
+        "cloudflareImageId": "9fa59884-855f-4402-af31-8b8726054d01",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1lT1lC8jOyocwXdo4CcCUHlY_NvKZUu6G",
+        "fileName": "DSC00774.jpg",
+        "alt": "DSC00774",
+        "src": "/api/photographs/17faaeba-f37c-4241-f97e-914e213ef701/gallery",
+        "cloudflareImageId": "17faaeba-f37c-4241-f97e-914e213ef701",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1TFrIEqwOn7p1nke634boWXDV-sKeIKk_",
+        "fileName": "DSC00778.jpg",
+        "alt": "DSC00778",
+        "src": "/api/photographs/f92ebfc2-c1eb-4735-d0aa-47781120f401/gallery",
+        "cloudflareImageId": "f92ebfc2-c1eb-4735-d0aa-47781120f401",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1r2u5pBFBdUT0vpfw09wjqh586NE0_qD0",
+        "fileName": "DSC00780.jpg",
+        "alt": "DSC00780",
+        "src": "/api/photographs/5453c1af-e788-49df-0ab2-0b5a20856901/gallery",
+        "cloudflareImageId": "5453c1af-e788-49df-0ab2-0b5a20856901",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      }
+    ]
+  },
+  {
+    "title": "Bryce National Park",
+    "slug": "bryce-national-park",
+    "location": "Bryce National Park",
+    "year": "Field Notes",
+    "note": "A field study from Bryce National Park, gathered as a quiet sequence of images and memory.",
+    "sourceFolderId": "1_eocCMJiHLAqvyu68REPA-X1Nc4JXPqs",
+    "coverImages": [
+      {
+        "id": "1aTio0HGCnVHGKvn4j8CBzupMYl_eEVcc",
+        "fileName": "DSC00341.jpg",
+        "alt": "DSC00341",
+        "src": "/api/photographs/fd0ef381-572f-49d1-5705-808dd984b101/gallery",
+        "cloudflareImageId": "fd0ef381-572f-49d1-5705-808dd984b101",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1EkbSdcCJcMB4mNAhmvmZuJA7pHkMXPM8",
+        "fileName": "DSC00347.jpg",
+        "alt": "DSC00347",
+        "src": "/api/photographs/31013cae-bbfa-43f7-5ffd-af7c21b0b901/gallery",
+        "cloudflareImageId": "31013cae-bbfa-43f7-5ffd-af7c21b0b901",
+        "width": 2559,
+        "height": 4096,
+        "orientation": "portrait"
+      }
+    ],
+    "images": [
+      {
+        "id": "1aTio0HGCnVHGKvn4j8CBzupMYl_eEVcc",
+        "fileName": "DSC00341.jpg",
+        "alt": "DSC00341",
+        "src": "/api/photographs/fd0ef381-572f-49d1-5705-808dd984b101/gallery",
+        "cloudflareImageId": "fd0ef381-572f-49d1-5705-808dd984b101",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1EkbSdcCJcMB4mNAhmvmZuJA7pHkMXPM8",
+        "fileName": "DSC00347.jpg",
+        "alt": "DSC00347",
+        "src": "/api/photographs/31013cae-bbfa-43f7-5ffd-af7c21b0b901/gallery",
+        "cloudflareImageId": "31013cae-bbfa-43f7-5ffd-af7c21b0b901",
+        "width": 2559,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1cn30Is25_TuHGnCKycoxNxyNLlpV9vni",
+        "fileName": "DSC00349.jpg",
+        "alt": "DSC00349",
+        "src": "/api/photographs/b013e774-d0f2-43ca-d6a1-7b44660e9401/gallery",
+        "cloudflareImageId": "b013e774-d0f2-43ca-d6a1-7b44660e9401",
+        "width": 2560,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1LufXLVTLmjLAuD3DY8Lnc7pbRQGREQR1",
+        "fileName": "DSC00356.jpg",
+        "alt": "DSC00356",
+        "src": "/api/photographs/c596a171-022a-4899-dd9b-f65954191f01/gallery",
+        "cloudflareImageId": "c596a171-022a-4899-dd9b-f65954191f01",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1RlAR_eVtLeXKejTkDA4bvduJBhpKail4",
+        "fileName": "DSC00404.jpg",
+        "alt": "DSC00404",
+        "src": "/api/photographs/8d8c8597-365f-443d-d1a4-536a76da8201/gallery",
+        "cloudflareImageId": "8d8c8597-365f-443d-d1a4-536a76da8201",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1FIJNK7w3OBrh7SMIX6LRgExNueVVFf4x",
+        "fileName": "DSC00410.jpg",
+        "alt": "DSC00410",
+        "src": "/api/photographs/308c4fb1-1ff1-4184-79ed-6c33d30bbf01/gallery",
+        "cloudflareImageId": "308c4fb1-1ff1-4184-79ed-6c33d30bbf01",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1kzhXr9mq33OTJ2EH5oXYtmfWLSuSQ4N4",
+        "fileName": "DSC00423.jpg",
+        "alt": "DSC00423",
+        "src": "/api/photographs/274b96cf-2b91-457b-be10-3132c9597e01/gallery",
+        "cloudflareImageId": "274b96cf-2b91-457b-be10-3132c9597e01",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "119_YozOsizqCpuxLW7cfk2ox-B0ZslLp",
+        "fileName": "DSC00429.jpg",
+        "alt": "DSC00429",
+        "src": "/api/photographs/78957845-aa36-4215-b4db-4f2af0425e01/gallery",
+        "cloudflareImageId": "78957845-aa36-4215-b4db-4f2af0425e01",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1amXbw7dTYl0bM4Tp_iADSdwsIh1_AWKT",
+        "fileName": "DSC00432.jpg",
+        "alt": "DSC00432",
+        "src": "/api/photographs/84025502-762a-4a3f-f5be-4c998ba74101/gallery",
+        "cloudflareImageId": "84025502-762a-4a3f-f5be-4c998ba74101",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1wGfhIeOO8Phwl-XlWTv_HwOfLEdBlqeB",
+        "fileName": "DSC00436.jpg",
+        "alt": "DSC00436",
+        "src": "/api/photographs/60bdd85f-478a-4bfb-26c6-988d3b276a01/gallery",
+        "cloudflareImageId": "60bdd85f-478a-4bfb-26c6-988d3b276a01",
+        "width": 4096,
+        "height": 2558,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1iUagTJXf110KumsSCIieF5qGzeER41Pk",
+        "fileName": "DSC00437.jpg",
+        "alt": "DSC00437",
+        "src": "/api/photographs/adc24f1d-ec5e-4d08-fc5e-5a35f7b2e301/gallery",
+        "cloudflareImageId": "adc24f1d-ec5e-4d08-fc5e-5a35f7b2e301",
+        "width": 4096,
+        "height": 2558,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1VFMKtwJT8-fEYvRsBviSOG1wchZld8Yz",
+        "fileName": "DSC00443.jpg",
+        "alt": "DSC00443",
+        "src": "/api/photographs/ba54a505-8ac1-494f-203f-e5740527c401/gallery",
+        "cloudflareImageId": "ba54a505-8ac1-494f-203f-e5740527c401",
+        "width": 4096,
+        "height": 2559,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1FnSYCsjhZUF7Sy4OhlLGQxglAbd0lchq",
+        "fileName": "DSC00458.jpg",
+        "alt": "DSC00458",
+        "src": "/api/photographs/8fe84413-64b5-4e97-46cb-8cad002a7f01/gallery",
+        "cloudflareImageId": "8fe84413-64b5-4e97-46cb-8cad002a7f01",
+        "width": 4096,
+        "height": 2559,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1aE9F4tWe9U7T6fMe-iKOFMxiYIaHPDkm",
+        "fileName": "DSC00467.jpg",
+        "alt": "DSC00467",
+        "src": "/api/photographs/17a9f223-910f-4723-4857-b459491d7001/gallery",
+        "cloudflareImageId": "17a9f223-910f-4723-4857-b459491d7001",
+        "width": 2559,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "11cEEJsEI4pD2CQr3lDvINrwVW9YUZk3p",
+        "fileName": "DSC00471.jpg",
+        "alt": "DSC00471",
+        "src": "/api/photographs/069a126a-79e6-4232-dc9b-205f7b383d01/gallery",
+        "cloudflareImageId": "069a126a-79e6-4232-dc9b-205f7b383d01",
+        "width": 2559,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1GJmgIfkpet2mTggc_ObqG8sZDujBBdAP",
+        "fileName": "DSC00473.jpg",
+        "alt": "DSC00473",
+        "src": "/api/photographs/4c53157c-985e-4a92-07b7-504e3bfd5f01/gallery",
+        "cloudflareImageId": "4c53157c-985e-4a92-07b7-504e3bfd5f01",
+        "width": 4096,
+        "height": 2559,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1C8gIHP8IWY6sqZUIkkpvNC7Pbl8yj-91",
+        "fileName": "DSC00476.jpg",
+        "alt": "DSC00476",
+        "src": "/api/photographs/43e8b578-bdea-4717-2228-5947ad5c0d01/gallery",
+        "cloudflareImageId": "43e8b578-bdea-4717-2228-5947ad5c0d01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1XmA596xCcYB_oo9KNo3OUhXd9BcksUIR",
+        "fileName": "DSC00480.jpg",
+        "alt": "DSC00480",
+        "src": "/api/photographs/6d4167e8-1d12-4155-a9fe-d7a1dbabc501/gallery",
+        "cloudflareImageId": "6d4167e8-1d12-4155-a9fe-d7a1dbabc501",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1Y0E3tcwKe5FgRQbTRxFwQ57XTj_SdoOp",
+        "fileName": "DSC00485.jpg",
+        "alt": "DSC00485",
+        "src": "/api/photographs/7a4e751f-ed40-43bb-2abc-1a27f3dee601/gallery",
+        "cloudflareImageId": "7a4e751f-ed40-43bb-2abc-1a27f3dee601",
+        "width": 2559,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1jEsEKMRtjI_C-_SaEFTSmiIq151g7QCW",
+        "fileName": "DSC00486.jpg",
+        "alt": "DSC00486",
+        "src": "/api/photographs/b909490f-039f-4e22-710a-aee32c396601/gallery",
+        "cloudflareImageId": "b909490f-039f-4e22-710a-aee32c396601",
+        "width": 2559,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1Qgd8shbb-JsdEJOyKf3baQEL_VasKG_d",
+        "fileName": "DSC00490.jpg",
+        "alt": "DSC00490",
+        "src": "/api/photographs/0a3b93d3-f4be-48f8-0860-9ebdd77e6d01/gallery",
+        "cloudflareImageId": "0a3b93d3-f4be-48f8-0860-9ebdd77e6d01",
+        "width": 3169,
+        "height": 3962,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1r-bZwnnhbMA1c0mUcuSqlgBgvDSnbRTa",
+        "fileName": "DSC00493.jpg",
+        "alt": "DSC00493",
+        "src": "/api/photographs/fffea225-bf5e-4c37-0a84-93fc8747f001/gallery",
+        "cloudflareImageId": "fffea225-bf5e-4c37-0a84-93fc8747f001",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1TGym3fIKeuO6MPdVaZGT66Y-Uyk-9Nld",
+        "fileName": "DSC00495.jpg",
+        "alt": "DSC00495",
+        "src": "/api/photographs/824bf4d1-7db8-430d-d22e-67198965a601/gallery",
+        "cloudflareImageId": "824bf4d1-7db8-430d-d22e-67198965a601",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1BevHmRwtKPPPHgwToVomCihvHTkspPEE",
+        "fileName": "DSC00497.jpg",
+        "alt": "DSC00497",
+        "src": "/api/photographs/966304b4-a433-4547-7102-1ea32ffa4001/gallery",
+        "cloudflareImageId": "966304b4-a433-4547-7102-1ea32ffa4001",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1MokETfydNGPP5GvgbmGN8t079fnVoZmS",
+        "fileName": "DSC00501.jpg",
+        "alt": "DSC00501",
+        "src": "/api/photographs/a15fe727-ac20-447a-0ded-bf4c60543301/gallery",
+        "cloudflareImageId": "a15fe727-ac20-447a-0ded-bf4c60543301",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1Jv4SCjP7y5mqfMO81RLEPWIDW3ug0lkV",
+        "fileName": "DSC00503.jpg",
+        "alt": "DSC00503",
+        "src": "/api/photographs/c70d35ba-c538-450e-b0d4-692cc6004b01/gallery",
+        "cloudflareImageId": "c70d35ba-c538-450e-b0d4-692cc6004b01",
+        "width": 4096,
+        "height": 1706,
+        "orientation": "landscape"
+      },
+      {
+        "id": "10tW2AN8Usro5Zu7yZMtUoAud7dAlUY9l",
+        "fileName": "DSC00508.jpg",
+        "alt": "DSC00508",
+        "src": "/api/photographs/556e9fb9-cfeb-4f53-224b-0977866d8201/gallery",
+        "cloudflareImageId": "556e9fb9-cfeb-4f53-224b-0977866d8201",
+        "width": 3275,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1WsKa9hLdhUHUvs0M9MJ7e0rShKkv_G6i",
+        "fileName": "DSC00557.jpg",
+        "alt": "DSC00557",
+        "src": "/api/photographs/b1ff6b6d-4cdf-4f0f-f7f9-0165a0f26701/gallery",
+        "cloudflareImageId": "b1ff6b6d-4cdf-4f0f-f7f9-0165a0f26701",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "11GWhMXFjGTy2k-O3TJTKAOrgWfyidfDc",
+        "fileName": "DSC00560.jpg",
+        "alt": "DSC00560",
+        "src": "/api/photographs/63e24b87-bd95-47b1-2a20-bf8008820601/gallery",
+        "cloudflareImageId": "63e24b87-bd95-47b1-2a20-bf8008820601",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1FS9cgwY1ClbCHKs2KedSNRzi8bGd1tH6",
+        "fileName": "DSC00562.jpg",
+        "alt": "DSC00562",
+        "src": "/api/photographs/6b4b8181-0bd6-49d8-645e-b60acbdd6101/gallery",
+        "cloudflareImageId": "6b4b8181-0bd6-49d8-645e-b60acbdd6101",
+        "width": 3276,
+        "height": 4096,
+        "orientation": "portrait"
+      }
+    ]
+  },
+  {
+    "title": "Ring-of-kerry",
+    "slug": "ring-of-kerry",
+    "location": "Ring-of-kerry",
+    "year": "Field Notes",
+    "note": "A field study from Ring-of-kerry, gathered as a quiet sequence of images and memory.",
+    "sourceFolderId": "1MkQ76feFLKm7dxw4fOUjzwZEjEJzm3Ez",
+    "coverImages": [
+      {
+        "id": "1F9gLBJzFrZzbgPV4DjBNU_pVDngG9N5I",
+        "fileName": "DSC06043.jpg",
+        "alt": "DSC06043",
+        "src": "/api/photographs/d24ad72f-ea00-4eb2-4fa4-a5a872bc7f01/gallery",
+        "cloudflareImageId": "d24ad72f-ea00-4eb2-4fa4-a5a872bc7f01",
+        "width": 3197,
+        "height": 3996,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1ApQMiFX1NCoAHSkfc4qN9Av-_iZJdGff",
+        "fileName": "DSC06050.jpg",
+        "alt": "DSC06050",
+        "src": "/api/photographs/77d7fdae-4b8d-417b-ec73-714c97706401/gallery",
+        "cloudflareImageId": "77d7fdae-4b8d-417b-ec73-714c97706401",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      }
+    ],
+    "images": [
+      {
+        "id": "1F9gLBJzFrZzbgPV4DjBNU_pVDngG9N5I",
+        "fileName": "DSC06043.jpg",
+        "alt": "DSC06043",
+        "src": "/api/photographs/d24ad72f-ea00-4eb2-4fa4-a5a872bc7f01/gallery",
+        "cloudflareImageId": "d24ad72f-ea00-4eb2-4fa4-a5a872bc7f01",
+        "width": 3197,
+        "height": 3996,
+        "orientation": "portrait"
+      },
+      {
+        "id": "1ApQMiFX1NCoAHSkfc4qN9Av-_iZJdGff",
+        "fileName": "DSC06050.jpg",
+        "alt": "DSC06050",
+        "src": "/api/photographs/77d7fdae-4b8d-417b-ec73-714c97706401/gallery",
+        "cloudflareImageId": "77d7fdae-4b8d-417b-ec73-714c97706401",
+        "width": 3277,
+        "height": 4096,
+        "orientation": "portrait"
+      },
+      {
+        "id": "17kNrdQFULzLB-e_5ulBK_yMU11AJF5PK",
+        "fileName": "DSC06088.jpg",
+        "alt": "DSC06088",
+        "src": "/api/photographs/765e0ec1-ee5f-4428-1401-69da071d2701/gallery",
+        "cloudflareImageId": "765e0ec1-ee5f-4428-1401-69da071d2701",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1z2uKiY6IHb-CWKuM0TTLwv7HI22kt-2R",
+        "fileName": "DSC06097.jpg",
+        "alt": "DSC06097",
+        "src": "/api/photographs/aed2f7a2-32e2-4993-d31f-68361bbfb801/gallery",
+        "cloudflareImageId": "aed2f7a2-32e2-4993-d31f-68361bbfb801",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1XtJm5y1edZXX0eieww6UcS_Ckds9aiq9",
+        "fileName": "DSC06139.jpg",
+        "alt": "DSC06139",
+        "src": "/api/photographs/dabaab84-5296-4c5b-b9c7-9267a6420201/gallery",
+        "cloudflareImageId": "dabaab84-5296-4c5b-b9c7-9267a6420201",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "16UgSede-PWO5tXob49h0orRNTcpzc1wT",
+        "fileName": "DSC06194.jpg",
+        "alt": "DSC06194",
+        "src": "/api/photographs/1da3cb4f-6441-42ae-a327-1bf213ac4701/gallery",
+        "cloudflareImageId": "1da3cb4f-6441-42ae-a327-1bf213ac4701",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "160BujDPqbWLFDim1x__bmLDV-9EZ0UP2",
+        "fileName": "DSC06313.jpg",
+        "alt": "DSC06313",
+        "src": "/api/photographs/73cbad22-daec-4220-0361-4428bdec4d01/gallery",
+        "cloudflareImageId": "73cbad22-daec-4220-0361-4428bdec4d01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1JPfXknKQoYNuhzXWeTvRqclZQ0AOHxDd",
+        "fileName": "DSC06429.jpg",
+        "alt": "DSC06429",
+        "src": "/api/photographs/0aa7c53e-1067-46b0-f753-cc6a1a2b0101/gallery",
+        "cloudflareImageId": "0aa7c53e-1067-46b0-f753-cc6a1a2b0101",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1CTtgDu7F2-zphM9K1P6niKBB_I54T8WH",
+        "fileName": "DSC06439.jpg",
+        "alt": "DSC06439",
+        "src": "/api/photographs/c10961b6-2249-40bd-4897-67d4990fd501/gallery",
+        "cloudflareImageId": "c10961b6-2249-40bd-4897-67d4990fd501",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1VfnCJLQKHbGV_StLQlQXXo7bLD-0ekyI",
+        "fileName": "DSC06484.jpg",
+        "alt": "DSC06484",
+        "src": "/api/photographs/256c1a5e-dc37-4582-402b-cae10ca0d301/gallery",
+        "cloudflareImageId": "256c1a5e-dc37-4582-402b-cae10ca0d301",
+        "width": 4096,
+        "height": 1706,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1O8WrHhM5pBZicbM54EjcbPW1fw7iNOin",
+        "fileName": "DSC06524-7.jpg",
+        "alt": "DSC06524 7",
+        "src": "/api/photographs/05a15293-97e3-4373-047f-142c7a5e7701/gallery",
+        "cloudflareImageId": "05a15293-97e3-4373-047f-142c7a5e7701",
+        "width": 4096,
+        "height": 2304,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1usRkUgXR7-jsdA0Y1NgtS3yS0xtxB06l",
+        "fileName": "DSC06629.jpg",
+        "alt": "DSC06629",
+        "src": "/api/photographs/f4d8414e-b06d-446e-ae17-cd4783de2d01/gallery",
+        "cloudflareImageId": "f4d8414e-b06d-446e-ae17-cd4783de2d01",
+        "width": 4096,
+        "height": 1638,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1NiErosJbhyT8XQfV9q-4MmcvvcG2vcTf",
+        "fileName": "DSC06633.jpg",
+        "alt": "DSC06633",
+        "src": "/api/photographs/84c718eb-d2fb-4f54-c51b-27d824260b01/gallery",
+        "cloudflareImageId": "84c718eb-d2fb-4f54-c51b-27d824260b01",
+        "width": 4096,
+        "height": 1706,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1r7EOf8JBZ8iUEiDXzT9DNFyE54Ha9vmM",
+        "fileName": "DSC06635.jpg",
+        "alt": "DSC06635",
+        "src": "/api/photographs/7eb0feb6-36e5-4f68-71af-a0b15efa1301/gallery",
+        "cloudflareImageId": "7eb0feb6-36e5-4f68-71af-a0b15efa1301",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1wUAjV-IH5l_nSbVnRRE0mS0NnHuS9Fy5",
+        "fileName": "DSC06686.jpg",
+        "alt": "DSC06686",
+        "src": "/api/photographs/36a45f93-f3c3-4855-62a0-628ae2aa9401/gallery",
+        "cloudflareImageId": "36a45f93-f3c3-4855-62a0-628ae2aa9401",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1Fth-rOS-cQwND1QfXhdYzYBuKBYk0aFQ",
+        "fileName": "DSC06707.jpg",
+        "alt": "DSC06707",
+        "src": "/api/photographs/b192bc3d-0bd7-41c4-3640-55e5f7253301/gallery",
+        "cloudflareImageId": "b192bc3d-0bd7-41c4-3640-55e5f7253301",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1bV-5XaHoPgMU-V9KRRmmuNNM7LRK7r5D",
+        "fileName": "DSC06776.jpg",
+        "alt": "DSC06776",
+        "src": "/api/photographs/cbcb082a-6788-4765-f854-ec95e0e85e01/gallery",
+        "cloudflareImageId": "cbcb082a-6788-4765-f854-ec95e0e85e01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1IBT5_JULTvZHM00OYw8jAGJ0BJ4JzInz",
+        "fileName": "DSC06812.jpg",
+        "alt": "DSC06812",
+        "src": "/api/photographs/e6b25121-84b5-4f6c-34ba-63e155b10701/gallery",
+        "cloudflareImageId": "e6b25121-84b5-4f6c-34ba-63e155b10701",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1SdZeqLDq_AT7nHnKzczz8A6FcV-VFsty",
+        "fileName": "DSC06833.jpg",
+        "alt": "DSC06833",
+        "src": "/api/photographs/b6add645-1153-4a39-d05c-6937b1c42101/gallery",
+        "cloudflareImageId": "b6add645-1153-4a39-d05c-6937b1c42101",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1smcFnueAl_LH9iGKK7hvWkRC3vHcWCp1",
+        "fileName": "DSC06974.jpg",
+        "alt": "DSC06974",
+        "src": "/api/photographs/018632e9-b49f-4974-3ca3-6bec7f0d7d01/gallery",
+        "cloudflareImageId": "018632e9-b49f-4974-3ca3-6bec7f0d7d01",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1jdnNKFuYdhmaTGrMsl5I27iZecNFUQqc",
+        "fileName": "DSC06977.jpg",
+        "alt": "DSC06977",
+        "src": "/api/photographs/7b13fc0e-70c8-43fd-bcd8-8a686f00df01/gallery",
+        "cloudflareImageId": "7b13fc0e-70c8-43fd-bcd8-8a686f00df01",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1Gi8USWdAgjxQawXe2AaaW9HBwZO7hx8r",
+        "fileName": "DSC06997.jpg",
+        "alt": "DSC06997",
+        "src": "/api/photographs/5f8f1338-cb1e-4801-46b4-aa96b3fc5901/gallery",
+        "cloudflareImageId": "5f8f1338-cb1e-4801-46b4-aa96b3fc5901",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1nAs5GEpPxF_qnbgU8PvdGYOA0f7rSvMy",
+        "fileName": "DSC07061.jpg",
+        "alt": "DSC07061",
+        "src": "/api/photographs/8ef1387a-ecd3-4030-7a3c-6c5c0e455001/gallery",
+        "cloudflareImageId": "8ef1387a-ecd3-4030-7a3c-6c5c0e455001",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1csgNtaodLiPWwLl6pNsvg0OZDNBmhcw-",
+        "fileName": "DSC07077.jpg",
+        "alt": "DSC07077",
+        "src": "/api/photographs/e2633b52-cd21-4c0b-4511-a36a69eba101/gallery",
+        "cloudflareImageId": "e2633b52-cd21-4c0b-4511-a36a69eba101",
+        "width": 4096,
+        "height": 3277,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1doM3uOv-75zhkqGttPqWaYwEcmCJ-6ST",
+        "fileName": "DSC07316.jpg",
+        "alt": "DSC07316",
+        "src": "/api/photographs/a3803910-3d02-4760-dae4-4276be2a4101/gallery",
+        "cloudflareImageId": "a3803910-3d02-4760-dae4-4276be2a4101",
+        "width": 4096,
+        "height": 3277,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1bvGANLe0oNEeSwSKM8rL2-nWc2ms-_oc",
+        "fileName": "DSC07336.jpg",
+        "alt": "DSC07336",
+        "src": "/api/photographs/8ae098bd-5571-45f9-fe66-dc40c8465d01/gallery",
+        "cloudflareImageId": "8ae098bd-5571-45f9-fe66-dc40c8465d01",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1F5AgKei9KZ4BbVq8gK4ikDkI_zx2H867",
+        "fileName": "DSC07350.jpg",
+        "alt": "DSC07350",
+        "src": "/api/photographs/c20f5cc7-5395-4833-953d-4064142dd401/gallery",
+        "cloudflareImageId": "c20f5cc7-5395-4833-953d-4064142dd401",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1CLoKT8sRqNspY48OU5-lea_UE4HwGipm",
+        "fileName": "DSC07353.jpg",
+        "alt": "DSC07353",
+        "src": "/api/photographs/45fab081-aa7e-4241-05f6-614be3304b01/gallery",
+        "cloudflareImageId": "45fab081-aa7e-4241-05f6-614be3304b01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "17Y94TyG5ma8uwJfYvp2TQR1KM8SO6ZYz",
+        "fileName": "DSC07407.jpg",
+        "alt": "DSC07407",
+        "src": "/api/photographs/6cee8978-8a9f-43a2-b6e6-e96975493a01/gallery",
+        "cloudflareImageId": "6cee8978-8a9f-43a2-b6e6-e96975493a01",
+        "width": 4096,
+        "height": 3277,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1xxuiC8vuaJJnscgVRSote_Vs5DELAIef",
+        "fileName": "DSC07420.jpg",
+        "alt": "DSC07420",
+        "src": "/api/photographs/22bdb959-2b39-474b-a458-e8b689f4c501/gallery",
+        "cloudflareImageId": "22bdb959-2b39-474b-a458-e8b689f4c501",
+        "width": 4096,
+        "height": 3276,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1HKG69Scc_QI2gp73spDWpUHJbmk_6l_U",
+        "fileName": "DSC07441.jpg",
+        "alt": "DSC07441",
+        "src": "/api/photographs/92178f4e-45c4-4fe9-5a3f-02dc3621bb01/gallery",
+        "cloudflareImageId": "92178f4e-45c4-4fe9-5a3f-02dc3621bb01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1ApcClgjVXaZ3RveAUp6MUVv3iRiD3jSR",
+        "fileName": "DSC07517.jpg",
+        "alt": "DSC07517",
+        "src": "/api/photographs/ec7563dd-de60-4af3-8701-ba474834f701/gallery",
+        "cloudflareImageId": "ec7563dd-de60-4af3-8701-ba474834f701",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1F1UvGhSLksa392qpI1ttOG38uaW6UVcs",
+        "fileName": "DSC07519.jpg",
+        "alt": "DSC07519",
+        "src": "/api/photographs/9f6b92c6-e9bf-4a42-340f-989417dd0901/gallery",
+        "cloudflareImageId": "9f6b92c6-e9bf-4a42-340f-989417dd0901",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1PR9KFTRIlGeE-3zJPxEwDlGNrr6FlZm3",
+        "fileName": "DSC07525.jpg",
+        "alt": "DSC07525",
+        "src": "/api/photographs/2eb27c83-c5ce-4a9d-5382-0fa9c50e4c01/gallery",
+        "cloudflareImageId": "2eb27c83-c5ce-4a9d-5382-0fa9c50e4c01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1nK7QSBlOoAlbyz0CCAOEwLyUdzkMUr4L",
+        "fileName": "DSC07552.jpg",
+        "alt": "DSC07552",
+        "src": "/api/photographs/df407309-0a7d-49bb-40b2-8d29c455d401/gallery",
+        "cloudflareImageId": "df407309-0a7d-49bb-40b2-8d29c455d401",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1gEUk3_IJ6kI_DG_-dxkKbXGB3m_1dfgG",
+        "fileName": "DSC07666.jpg",
+        "alt": "DSC07666",
+        "src": "/api/photographs/44697879-ab78-4a62-a8dd-e021ee392f01/gallery",
+        "cloudflareImageId": "44697879-ab78-4a62-a8dd-e021ee392f01",
+        "width": 4096,
+        "height": 1706,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1-BwX2nd9B6-b04bQwe7I3AlydZ9RR1Qn",
+        "fileName": "DSC07697.jpg",
+        "alt": "DSC07697",
+        "src": "/api/photographs/19fabd47-d6b3-480d-bbe6-935c63d44b01/gallery",
+        "cloudflareImageId": "19fabd47-d6b3-480d-bbe6-935c63d44b01",
+        "width": 4096,
+        "height": 1707,
+        "orientation": "landscape"
+      },
+      {
+        "id": "1kV_tF8t4-oDyrCz3QJ0_740dn45VUPOH",
+        "fileName": "DSC07741.jpg",
+        "alt": "DSC07741",
+        "src": "/api/photographs/7fc4f73e-e381-451f-3942-c386d6343201/gallery",
+        "cloudflareImageId": "7fc4f73e-e381-451f-3942-c386d6343201",
+        "width": 4096,
+        "height": 2560,
+        "orientation": "landscape"
+      }
+    ]
   }
 ]

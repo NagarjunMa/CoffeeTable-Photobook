@@ -129,7 +129,7 @@ test("a loaded photograph keeps its local orb until decoding finishes", async ({
   await expect(frame.locator("img")).toHaveAttribute("data-photo-state", "loaded");
   await expect(frame.locator(".gallery-frame-wait")).toBeVisible();
   await expect(frame.locator(".exhibition-frame-group")).toHaveCSS("opacity", "0");
-  await page.evaluate(() => (window as Window & { releaseGalleryDecode: () => void }).releaseGalleryDecode());
+  await page.evaluate(() => Reflect.get(window, "releaseGalleryDecode")());
   await expect(frame.locator(".gallery-frame-wait")).toHaveCount(0);
   await expect(frame.locator(".exhibition-frame-group")).toHaveCSS("transform", "none");
 });

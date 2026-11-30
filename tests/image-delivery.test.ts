@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { webcrypto } from "node:crypto";
+import { createHash, webcrypto } from "node:crypto";
 import test from "node:test";
 import { mkdtemp, rm, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -53,6 +53,17 @@ test("web masters preserve composition, add attribution, and strip private metad
   assert.ok(metadata.exif?.includes(Buffer.from("Nagarjun Mallesh")));
   assert.equal(metadata.exif?.includes(Buffer.from("PRIVATE_DEVICE_MARKER")), false);
   assert.equal(metadata.exif?.includes(Buffer.from("OLD_CREATOR")), false);
+});
+
+test("oversized web masters fit Cloudflare's upload limit without cropping", async () => {
+  const width = 4096;
+  const height = 2730;
+  const pixels = createHash("shake256", { outputLength: width * height * 3 }).update("image fixture").digest();
+  const source = await sharp(pixels, { raw: { width, height, channels: 3 } }).png({ compressionLevel: 0 }).toBuffer();
+  const { data, info } = await prepareWebMaster(source);
+  assert.ok(data.length < 10_000_000);
+  assert.ok(info.width < width);
+  assert.ok(Math.abs(info.height - info.width * height / width) < 1);
 });
 
 test("delivery endpoint never signs arbitrary image IDs or variants", async () => {

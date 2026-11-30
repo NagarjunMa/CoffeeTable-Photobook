@@ -125,6 +125,8 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
   );
   const nextCollection =
     collections[(currentCollectionIndex + 1) % collections.length];
+  const location = volumeLocations[collection.slug] ??
+    (collection.location !== collection.title ? collection.location : undefined);
   const exhibitionRows = collection.spreads?.length
     ? collection.spreads.map((ids) => ids.flatMap((id) => {
       const index = collection.images.findIndex((image) => image.id === id);
@@ -268,7 +270,7 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
             </div>
             <div className="collection-opening-spread">
               <div className="collection-opening-copy">
-                <DestinationTitle id={`title-${collection.slug}`} title={collection.title} location={volumeLocations[collection.slug]} ready={loadingPhase === "ready"} />
+                <DestinationTitle id={`title-${collection.slug}`} title={collection.title} location={location} ready={loadingPhase === "ready"} />
                 <div className="collection-actions btn-row">
                   <a className="btn btn--primary" href={`#gallery-${collection.slug}`}>See photographs <ArrowDown className="m-arrow" size={18} aria-hidden="true" /></a>
                   {experience && <a className="link" aria-label="Read the story" href={`#experience-${collection.slug}`}>Read the story</a>}

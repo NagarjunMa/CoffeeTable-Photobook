@@ -65,10 +65,12 @@ export function WorkIndex() {
   }, []);
 
   function moveLens(event: PointerEvent<HTMLElement>) {
-    const first = links.current[0];
-    if (event.pointerType === "touch" || !first) return;
-    const row = first.getBoundingClientRect();
-    const cursor = (event.clientY - row.top) / row.height - 0.5;
+    if (event.pointerType === "touch" || !(event.target instanceof Element)) return;
+    const hovered = event.target.closest("a");
+    const rowIndex = links.current.indexOf(hovered);
+    if (!hovered || rowIndex < 0) return;
+    const row = hovered.getBoundingClientRect();
+    const cursor = rowIndex + (event.clientY - row.top) / row.height - 0.5;
     links.current.forEach((link, index) => {
       const proximity = Math.max(0, 1 - Math.abs(index - cursor) / 2);
       link?.style.setProperty("--index-light", `${Math.pow(proximity, 2) * 100}%`);
@@ -110,7 +112,7 @@ export function WorkIndex() {
           <div className="hover-index-frame" ref={frame} data-wipe={shown.previous !== null && shown.current < shown.previous ? "up" : "down"}>
             {volumes.map(({collection, cover}, index) => {
               const current = shown.current === index;
-              return <div key={collection.slug} className="hover-index-photo" data-preview-index={index}
+              return <div key={collection.slug} className="hover-index-photo" data-preview-index={index} data-destination={collection.slug}
                 data-current={current || undefined} data-previous={shown.previous === index || undefined}
                 data-wipe={current && shown.previous !== null || undefined} inert={!current}>
                 {cover

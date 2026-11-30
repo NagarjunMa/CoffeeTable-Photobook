@@ -2,25 +2,29 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "./fixtures";
 import { collections } from "../../src/data/collections";
 
-test("hover highlights destinations and wipes to the specified uncropped photographs", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
+test("hover highlights destinations and wipes to the specified photographs", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/#work");
   const contents = page.getByRole("navigation", { name: "Destination contents" });
   const frame = page.locator(".hover-index-frame");
+  await expect(frame).toBeInViewport({ ratio: 0.99 });
   const box = (await frame.boundingBox())!;
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(.01);
   const covers = [
-    ["Maine", "da86ca02-ce72-42f0-8d8a-63e3e8297f01"],
-    ["Tigers", "7f182e8c-f6d1-4fd7-efb3-9b6f41861601"],
-    ["Washington", "952793a7-5daf-4e2e-9712-fd82dec03801"],
-    ["Bhutan", "1d1e3441-de99-4536-7978-77814ed5a201"],
-  ];
-  for (const [name, id] of covers) {
-    const row = contents.getByRole("link", { name, exact: true });
+    ["maine", "da86ca02-ce72-42f0-8d8a-63e3e8297f01", "contain"],
+    ["tigers", "7f182e8c-f6d1-4fd7-efb3-9b6f41861601", "contain"],
+    ["washington", "952793a7-5daf-4e2e-9712-fd82dec03801", "contain"],
+    ["bhutan", "1d1e3441-de99-4536-7978-77814ed5a201", "contain"],
+    ["somanthpur", undefined, "cover"],
+    ["ring-of-kerry", "018632e9-b49f-4974-3ca3-6bec7f0d7d01", "cover"],
+  ] as const;
+  for (const [slug, id, fit] of covers) {
+    const row = contents.locator(`a[href="/series/${slug}"]`);
     await row.hover();
     await expect(row).toHaveAttribute("aria-current", "location");
-    await expect(frame.locator("[data-current] img")).toHaveAttribute("src", new RegExp(id));
-    await expect(frame.locator("[data-current] img")).toHaveCSS("object-fit", "contain");
+    const current = frame.locator(`[data-current][data-destination="${slug}"] img`);
+    if (id) await expect(current).toHaveAttribute("src", new RegExp(id));
+    await expect(current).toHaveCSS("object-fit", fit);
     const image = (await frame.locator("[data-current] img").boundingBox())!;
     expect([image.width, image.height]).toEqual([box.width, box.height]);
     const next = (await frame.boundingBox())!;
@@ -42,7 +46,7 @@ test("contents keyboard navigation and rapid arrows retain the requested destina
   await page.keyboard.press('ArrowRight');
   await expect(contents.getByRole('link',{name:'Maine',exact:true})).toBeFocused();
   await page.keyboard.press('End');
-  await expect(contents.getByRole('link',{name:'Bhutan',exact:true})).toBeFocused();
+  await expect(contents.getByRole('link').last()).toBeFocused();
   await page.keyboard.press('Home');
   await expect(page.locator('.photobook-selection h3')).toHaveText('Hampi');
   const next=page.getByRole('button',{name:'Next photobook',exact:true});

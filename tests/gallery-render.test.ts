@@ -56,6 +56,7 @@ test("Bhutan uses the selected cover while retaining its full synced gallery", (
 
 test("an empty book renders navigation and a clear empty state without image controls", () => {
   const html = render(base);
+  assert.match(html, /<p class="destination-location">Test place<\/p>/);
   assert.match(html, /This volume is being prepared/);
   assert.doesNotMatch(html, /My first forest|personal-story/);
   assert.match(html, /href="\/#city-test-book"/);

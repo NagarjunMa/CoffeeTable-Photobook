@@ -66,6 +66,7 @@ main > .hover-index {
 .hover-index-photo[data-current] { z-index: 2; visibility: visible; }
 .hover-index-photo[data-current][data-wipe] { animation: hover-index-wipe 480ms cubic-bezier(.30,.90,.10,1) both; }
 .hover-index-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hover-index-photo:is([data-destination="somanthpur"], [data-destination="ring-of-kerry"]) img { object-fit: cover; }
 
 @keyframes hover-index-wipe {
   from { clip-path: inset(var(--wipe-inset)); }
@@ -107,6 +108,10 @@ main > .hover-index {
 
 .hover-index-actions button:hover { background: #35342e; }
 .hover-index-open { padding: 0 12px; font-size: 14px; }
+
+@media (min-width: 768px) and (min-height: 600px) {
+  .hover-index-preview { position: sticky; inset-block-end: 24px; }
+}
 
 @media (max-width: 767px) {
   .hover-index-layout { grid-template-columns: 1fr; }
