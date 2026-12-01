@@ -2,7 +2,6 @@
 
 import { ThinkingOrb } from "thinking-orbs";
 import { PortfolioPhoto } from "@/components/portfolio-photo";
-import { GalleryFrame } from "@/components/gallery-frame";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -27,11 +26,6 @@ export type LightboxOrigin = {
   height: number;
 };
 
-type ExhibitionItem = {
-  photo: PortfolioImage;
-  index: number;
-};
-
 const volumeLocations: Partial<Record<string, string>> = {
   hampi: "Karnataka, India",
   maine: "Maine, United States",
@@ -43,65 +37,16 @@ const volumeLocations: Partial<Record<string, string>> = {
   bhutan: "Bhutan",
 };
 
-const isTall = (photo?: PortfolioImage) =>
-  photo?.orientation === "portrait" || photo?.orientation === "square";
-
 const photoRatio = (photo: PortfolioImage) => photo.width / photo.height;
 
-const exhibitionRowStyle = (row: ExhibitionItem[]): CSSProperties => {
-  const ratioTotal = row.reduce(
-    (total, { photo }) => total + photoRatio(photo),
-    0,
-  );
-
-  return {
-    "--row-image-height": `min(78svh, calc((100cqw - (${row.length - 1} * var(--row-gap)) - (${row.length * 2} * var(--frame-mat))) / ${ratioTotal.toFixed(4)}))`,
-  } as CSSProperties;
-};
-
-const exhibitionItemStyle = (photo: PortfolioImage): CSSProperties => {
-  const ratio = photoRatio(photo);
-
-  return {
-    "--exhibition-frame-width": `calc((var(--row-image-height) * ${ratio.toFixed(4)}) + (2 * var(--frame-mat)))`,
-    "--exhibition-mobile-frame-width": `calc(${(ratio * 78).toFixed(2)}svh + (2 * var(--frame-mat)))`,
-  } as CSSProperties;
-};
-
-function buildExhibitionRows(images: PortfolioImage[]) {
-  const rows: ExhibitionItem[][] = [];
-  let index = 0;
-
-  while (index < images.length) {
-    const current = images[index];
-    const next = images[index + 1];
-    const third = images[index + 2];
-
-    if (isTall(current) && isTall(next) && isTall(third)) {
-      rows.push([
-        { photo: current, index },
-        { photo: next, index: index + 1 },
-        { photo: third, index: index + 2 },
-      ]);
-      index += 3;
-      continue;
-    }
-
-    if (next) {
-      rows.push([
-        { photo: current, index },
-        { photo: next, index: index + 1 },
-      ]);
-
-      index += 2;
-      continue;
-    }
-
-    rows.push([{ photo: current, index }]);
-    index += 1;
-  }
-
-  return rows;
+function galleryOrder(collection: Collection) {
+  if (!collection.spreads?.length) return collection.images;
+  const photos = new Map(collection.images.map(photo => [photo.id, photo]));
+  const orderedIds = new Set([...collection.spreads.flat(), ...photos.keys()]);
+  return [...orderedIds].flatMap(id => {
+    const photo = photos.get(id);
+    return photo ? [photo] : [];
+  });
 }
 
 export function CollectionGallery({ collection }: { collection: Collection }) {
@@ -112,13 +57,14 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
   );
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [origin, setOrigin] = useState<LightboxOrigin | null>(null);
+  const galleryPhotos = galleryOrder(collection);
   const previewImage =
     collection.coverImages[0] ?? collection.images.find(
       (photo) =>
         photo.orientation === "portrait" || photo.orientation === "square",
     ) ?? collection.images[0];
   const previewIndex = previewImage
-    ? collection.images.findIndex((photo) => photo.id === previewImage.id)
+    ? galleryPhotos.findIndex((photo) => photo.id === previewImage.id)
     : -1;
   const currentCollectionIndex = collections.findIndex(
     (item) => item.slug === collection.slug,
@@ -127,12 +73,6 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
     collections[(currentCollectionIndex + 1) % collections.length];
   const location = volumeLocations[collection.slug] ??
     (collection.location !== collection.title ? collection.location : undefined);
-  const exhibitionRows = collection.spreads?.length
-    ? collection.spreads.map((ids) => ids.flatMap((id) => {
-      const index = collection.images.findIndex((image) => image.id === id);
-      return index < 0 ? [] : [{ photo: collection.images[index], index }];
-    })).filter((row) => row.length > 0)
-    : buildExhibitionRows(collection.images);
   const note = collection.note.startsWith("A field study from ") ? "" : collection.note;
   const experience = collection.experience ?? (note ? {
     title: `Notes from ${collection.title}`,
@@ -229,21 +169,21 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
         return null;
       }
 
-      return (current - 1 + collection.images.length) % collection.images.length;
+      return (current - 1 + galleryPhotos.length) % galleryPhotos.length;
     });
-  }, [collection.images.length]);
+  }, [galleryPhotos.length]);
   const showNext = useCallback(() => {
     setActiveIndex((current) => {
       if (current === null) {
         return null;
       }
 
-      return (current + 1) % collection.images.length;
+      return (current + 1) % galleryPhotos.length;
     });
-  }, [collection.images.length]);
+  }, [galleryPhotos.length]);
 
   const activePhoto =
-    activeIndex === null ? null : collection.images[activeIndex];
+    activeIndex === null ? null : galleryPhotos[activeIndex];
 
   return (
     <>
@@ -300,24 +240,24 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
           </div>
         </section>}
 
-        <section className="collection-gallery" data-card-expand aria-labelledby={`gallery-${collection.slug}`}>
+        <section className="collection-gallery" aria-labelledby={`gallery-${collection.slug}`}>
           <div className="wrap">
-            <header className="gallery-heading" data-expand-heading>
+            <header className="gallery-heading">
               <h2 id={`gallery-${collection.slug}`}>Gallery</h2>
               <p>{collection.images.length} photographs <span aria-hidden="true">·</span> Select a photograph to view full screen</p>
             </header>
             {collection.images.length === 0 && <p>This volume is being prepared.</p>}
-            <div className="gallery-spreads">
-              {exhibitionRows.map(row => <div key={row[0].photo.id} className="exhibition-row items-start" style={exhibitionRowStyle(row)}>
-                {row.map(({ photo, index }) => <GalleryFrame key={photo.id} index={index} style={exhibitionItemStyle(photo)}>
-                  <div className="exhibition-frame flex w-full cursor-zoom-in items-center justify-center border-0" data-moment={index === 0 ? "picture-develops" : undefined} data-moment-opts={index === 0 ? '{"look":"film"}' : undefined}>
-                    <PortfolioPhoto photo={photo} sizes={row.length === 3 ? "(min-width: 768px) 34vw, 100vw" : row.length === 2 ? "(min-width: 768px) 60vw, 100vw" : "100vw"}
-                      className="exhibition-photo h-auto max-h-[78svh] w-auto max-w-full select-none object-contain"
-                      loading="lazy" fetchPriority="low" />
-                    <button type="button" className="photo-open" data-open-photo aria-label={`Open ${photo.alt} full screen`} onClick={event => openLightbox(index, event.currentTarget)} />
-                  </div>
-                </GalleryFrame>)}
-              </div>)}
+            <div className="photobook-grid">
+              {galleryPhotos.map((photo, index) => (
+                <figure key={photo.id} className="exhibition-frame exhibition-item">
+                  <PortfolioPhoto photo={photo}
+                    sizes="(min-width: 1440px) 320px, (min-width: 1100px) 25vw, (min-width: 768px) 33vw, 50vw"
+                    className="exhibition-photo" />
+                  <button type="button" className="photo-open" data-open-photo
+                    aria-label={`Open ${photo.alt} full screen`}
+                    onClick={event => openLightbox(index, event.currentTarget)} />
+                </figure>
+              ))}
             </div>
           </div>
         </section>
@@ -328,7 +268,7 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
         <PhotoLightbox
           photo={activePhoto}
           current={activeIndex}
-          total={collection.images.length}
+          total={galleryPhotos.length}
           origin={origin}
           onClose={closeLightbox}
           onNext={showNext}

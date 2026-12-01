@@ -107,15 +107,15 @@ test("a slow collection offers a way to continue", async ({ page }) => {
   await expect(page.locator(".collection-opening a")).toBeEnabled();
 });
 
-test("photobooks remain visible when JavaScript is unavailable", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: "http://127.0.0.1:3100" });
+test("photobooks remain visible when JavaScript is unavailable", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   try {
     const page = await context.newPage();
     await page.goto("/series/tigers", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".collection-loading-screen")).toBeHidden();
     await expect(page.locator(".collection-opening h1")).toBeVisible();
-    await expect(page.locator(".exhibition-frame-group").first()).toHaveCSS("opacity", "1");
-    await expect(page.locator(".exhibition-frame-group").first()).toHaveCSS("transform", "none");
+    await expect(page.locator(".exhibition-frame").first()).toHaveCSS("opacity", "1");
+    await expect(page.locator(".exhibition-frame").first()).toHaveCSS("transform", "none");
     await expect(page.locator(".exhibition-photo").first()).toHaveAttribute("loading", "lazy");
   } finally {
     await context.close();

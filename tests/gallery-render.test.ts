@@ -83,9 +83,9 @@ test("the introduction appears only in the story alongside the personal experien
   assert.match(story, /My separate account of the visit/);
 });
 
-test("a single photograph renders one gallery frame with intrinsic uncropped dimensions", () => {
+test("a single photograph renders one gallery tile with intrinsic image dimensions", () => {
   const html = render({ ...base, images: [photo], coverImages: [photo] });
-  assert.equal((html.match(/class="exhibition-frame flex/g) ?? []).length, 1);
+  assert.equal((html.match(/class="exhibition-frame exhibition-item/g) ?? []).length, 1);
   assert.match(html, /width="800" height="1200"/);
   assert.match(html, /aspect-ratio:800 \/ 1200/);
   assert.match(html, /class="photo-loading" hidden=""/);
@@ -101,5 +101,5 @@ test("the selected cover wins over orientation fallback and explicit spread orde
   assert.match(opening, /alt="A selected landscape"/);
   const gallery = html.slice(html.indexOf("</article>"));
   assert.ok(gallery.indexOf("A selected landscape") < gallery.indexOf("A test photograph"));
-  assert.equal((gallery.match(/class="exhibition-frame flex/g) ?? []).length, 2);
+  assert.equal((gallery.match(/class="exhibition-frame exhibition-item/g) ?? []).length, 2);
 });

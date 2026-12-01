@@ -29,15 +29,18 @@ test("tablet preview is fully inside its viewport", async ({ page }) => {
   expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(768);
 });
 
-test("gallery frame mats and row heights remain uniform", async ({ page }) => {
-  // Measure the settled composition rather than an in-progress entrance tilt.
+test("gallery tile dimensions remain uniform", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/series/new-york");
-  const rows = await page.locator(".exhibition-row").evaluateAll((elements) => elements.map((row) => [...row.querySelectorAll(".exhibition-frame")].map((frame) => ({ height: frame.getBoundingClientRect().height, mat: getComputedStyle(frame).paddingTop }))));
-  for (const row of rows) {
-    expect(new Set(row.map((frame) => frame.mat)).size).toBe(1);
-    expect(Math.max(...row.map((frame) => frame.height)) - Math.min(...row.map((frame) => frame.height))).toBeLessThan(2);
+  const tiles = await page.locator(".exhibition-frame").evaluateAll(elements => elements.map(element => {
+    const { width, height } = element.getBoundingClientRect();
+    return { width, height };
+  }));
+  expect(tiles.length).toBeGreaterThan(1);
+  for (const tile of tiles) {
+    expect(Math.abs(tile.width - tiles[0].width)).toBeLessThan(1);
+    expect(Math.abs(tile.height - tiles[0].height)).toBeLessThan(1);
   }
 });
 
@@ -55,13 +58,10 @@ test("capture review surfaces", async ({ page }, info) => {
   await page.goto("/");
   await page.screenshot({ path: info.outputPath("hero.png") });
   await page.goto("/series/new-york");
-  await page.locator(".exhibition-row").first().scrollIntoViewIfNeeded();
-  await expect(page.locator(".exhibition-row").first()).toHaveCSS("opacity", "1");
-  await expect.poll(() => page.locator(".exhibition-row").first().locator("img").evaluateAll((images) => images.every((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
-  await page.locator(".exhibition-row").first().locator("img").evaluateAll(async (images) => {
-    await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  });
+  await page.locator(".exhibition-frame").first().scrollIntoViewIfNeeded();
+  const firstRow = page.locator(".photobook-grid > figure:nth-child(-n+4) img");
+  await expect.poll(() => firstRow.evaluateAll(images => images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0))).toBe(true);
+  await firstRow.evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
   await page.screenshot({ path: info.outputPath("gallery.png") });
 });
 

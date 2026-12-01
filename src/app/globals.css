@@ -138,79 +138,25 @@ body:not(.collection-is-loading) .collection-loading-screen { animation: reveal-
   display: none;
 }
 
-.exhibition-frame-group {
-  --frame-mat: clamp(8px, 1vw, 12px);
-
-  width: min(100%, var(--exhibition-mobile-frame-width));
-}
-
-.exhibition-row {
-  --frame-mat: clamp(8px, 1vw, 12px);
-  --row-gap: clamp(0.75rem, 1.5vw, 1.5rem);
-
-  container-type: inline-size;
+.photobook-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--row-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(4px, .65vw, 10px);
 }
-
-.exhibition-item {
-  width: 100%;
+@media (min-width: 768px) {
+  .photobook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.gallery-frame-wait {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  color: var(--gallery-secondary);
-  font-size: 12px;
-  pointer-events: none;
+@media (min-width: 1100px) {
+  .photobook-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-
-.exhibition-photo { width: 100%; }
-
-@media (min-width: 48rem) {
-  .exhibition-row {
-    display: flex;
-    justify-content: center;
-  }
-
-  .exhibition-item {
-    flex: 0 0 var(--exhibition-frame-width);
-    width: var(--exhibition-frame-width);
-  }
-
-  .exhibition-frame-group {
-    width: 100%;
-  }
-
-  .exhibition-photo {
-    width: auto;
-    max-width: none;
-    height: var(--row-image-height);
-    max-height: var(--row-image-height);
-  }
-}
-
 .exhibition-frame {
   position: relative;
-  padding: var(--frame-mat);
-  background: var(--gallery-mat);
-  box-shadow: 0 0 0 1px rgb(38 37 30 / 0.06);
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--gallery-wall);
 }
-
-.exhibition-frame::after {
-  position: absolute;
-  inset: var(--frame-mat);
-  z-index: 1;
-  border: 1px solid rgb(17 17 17 / 0.08);
-  content: "";
-  pointer-events: none;
-}
+.exhibition-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exhibition-frame .photo-open:focus-visible { outline-offset: -4px; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -436,14 +382,10 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
 .personal-story-columns p { margin: 0 0 24px; break-inside: avoid-column; orphans: 3; widows: 3; }
 .personal-story-columns p:first-child { font-size: 22px; line-height: 1.6; letter-spacing: -.015em; }
 .personal-story-columns p:last-child { margin-bottom: 0; }
-.collection-gallery { padding: 64px 0; }
+.collection-gallery { padding: 64px 0; --card-surface: #181817; --card-ink: #f5f2e9; --muted: #c2bfb2; background: var(--card-surface); color: var(--card-ink); }
 .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .gallery-heading h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.035em; font-weight: 400; }
 .gallery-heading p { font-size: 13px; color: var(--muted); }
-.gallery-spreads { display: grid; gap: clamp(12px, 1.5vw, 24px); }
-.photobook-journal .exhibition-frame[data-moment] > img { object-fit: contain; }
-.photobook-journal .exhibition-frame[data-moment] { background: var(--gallery-mat); }
-.photobook-journal .exhibition-frame[data-moment] > img.exhibition-photo { height: auto; }
 .photobook-journal [data-card-expand] {
   position: relative;
   isolation: isolate;
@@ -461,7 +403,6 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
   content: "";
 }
 .personal-story { --card-surface: #292723; }
-.collection-gallery { --card-surface: #181817; }
 .photobook-journal [data-card-expand]:focus-within::before { clip-path: none; }
 .photobook-journal [data-card-expand]:focus-within [data-expand-heading] {
   opacity: 1 !important;
@@ -476,9 +417,6 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
 .book-detail-copy { box-shadow: none; }
 .book-detail-spread { box-shadow: 0 24px 80px rgb(38 37 30 / .18); border-radius: 12px; }
 .book-story-preview > p { font-family: var(--font-text); font-size: 19px; line-height: 1.7; }
-@media (min-width: 768px) {
-  .photobook-journal .exhibition-frame[data-moment] > img.exhibition-photo { height: var(--row-image-height); }
-}
 @media (max-width: 1023px) {
   .collection-opening-spread { gap: 32px; }
   .personal-story-heading { gap: 16px 32px; }

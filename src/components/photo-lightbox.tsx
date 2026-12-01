@@ -63,7 +63,7 @@ export function PhotoLightbox({ photo, current, total, origin, onClose, onNext, 
     if (!image || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = image.getBoundingClientRect();
     if (origin && !entered.current && rect.width && rect.height) {
-      gsap.from(image, { x: origin.left + origin.width / 2 - rect.left - rect.width / 2, y: origin.top + origin.height / 2 - rect.top - rect.height / 2, scaleX: origin.width / rect.width, scaleY: origin.height / rect.height, duration: 0.58, ease: "power3.inOut" });
+      gsap.from(image, { x: origin.left + origin.width / 2 - rect.left - rect.width / 2, y: origin.top + origin.height / 2 - rect.top - rect.height / 2, scale: Math.min(origin.width / rect.width, origin.height / rect.height), duration: 0.58, ease: "power3.inOut" });
     } else { gsap.from(image, { opacity: 0.5, duration: 0.25 }); }
     entered.current = true;
   }, { scope: stage, dependencies: [displayed.id], revertOnUpdate: true });

@@ -1,7 +1,7 @@
 import { test, expect } from "./fixtures";
 
 for (const width of [390, 1440]) {
-  test(`Hampi map opens its complete, uncropped book at ${width}px`, async ({ page }, info) => {
+  test(`Hampi map opens its complete book with an uncropped lightbox at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#city-hampi");
     await expect(page.getByRole("dialog")).toBeVisible();
@@ -15,14 +15,8 @@ for (const width of [390, 1440]) {
     await panel.getByRole("link", { name: "Open Hampi collection" }).click();
     await expect(page).toHaveURL(/\/series\/hampi$/);
     await expect(page.locator(".exhibition-frame")).toHaveCount(12);
-    const rows = await page.locator(".exhibition-row").evaluateAll((items) => items.map((row) =>
-      [...row.querySelectorAll(".exhibition-frame")].map((frame) => ({
-        height: frame.getBoundingClientRect().height, mat: getComputedStyle(frame).paddingTop,
-      }))));
-    if (width >= 768) for (const row of rows) {
-      expect(new Set(row.map((frame) => frame.mat)).size).toBe(1);
-      expect(Math.max(...row.map((frame) => frame.height)) - Math.min(...row.map((frame) => frame.height))).toBeLessThan(2);
-    }
+    const heights = await page.locator(".exhibition-frame").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page.locator(".collection-opening figure img")).toHaveAttribute("data-photo-state", "loaded");
     await page.screenshot({ path: info.outputPath(`hampi-opening-${width}.png`) });
