@@ -36,10 +36,13 @@
         "1j5Jp3RTLZpTFAKakPEW6Eoq7YSMlzpmf": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
         "1BCx7F4j6d6OZTrevwmElY3nEbgvKychy": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
         "1Rtj0rhC7i8GhET4waWJ51D_2BUN6lhQA": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
-        "1VrIPwTKBxDyDPzPnAA2Zkf026AmUcX-g": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
-        "1rj-d5odC1AkXPS3R8dAjY2mPEraipey9": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
         "1n4i1q6y1DPyakyYApTNDMr3K5bOi2xcM": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
-        "12VJ8KLJwSxKZnyAPOFtRqhhLXea8X2Dn": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." }
+        "12VJ8KLJwSxKZnyAPOFtRqhhLXea8X2Dn": { "reviewStatus": "blocked", "reason": "Local source unavailable; visual review required." },
+        "1WNWNoWWbr9eZ72XK94hpzHjenqKYAax0": { "reviewStatus": "blocked", "reason": "New Maine import; image description awaiting review." },
+        "1sCYqy5DhoJ6dMtvsENXd7wJPlgCJx1hj": { "reviewStatus": "blocked", "reason": "New Maine import; image description awaiting review." },
+        "1Fc4benneboRxi3Sfz3-luihyBhec6F5B": { "reviewStatus": "blocked", "reason": "New Maine import; image description awaiting review." },
+        "1nbh_N6QY-0vapA1qyYC3SP3jXA8rVctM": { "reviewStatus": "blocked", "reason": "New Maine import; image description awaiting review." },
+        "1xCtjyu4oKRYqQLuSxm9BNSbdVDnWrtsS": { "reviewStatus": "blocked", "reason": "New Maine import; image description awaiting review." }
       }
     },
     "17sFhhUTnrPpNa8QL90tlkk3aeRfw4_M4": {
@@ -113,7 +116,8 @@
           "reviewStatus": "draft",
           "alt": "Large illuminated billboards line Times Square above traffic, yellow taxis, and pedestrians on a hazy day.",
           "caption": "Times Square"
-        }
+        },
+        "1Vbbewu83VtV2WhIhr6npcYVxGJKWGfZ4": { "reviewStatus": "blocked", "reason": "New New York import; image description awaiting review." }
       }
     },
     "1BoLvYoSCyQSDrGcBt7Ey1g4b_8Ud5Uiv": {
@@ -324,7 +328,6 @@
         "1OSd_-Ut0R1_vY0JPSs6LK63GQjWVHm98": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1vrKNtswBcKvP85PrmvMO_WYlP4iwg3jc": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "19F1bJuPytIT9zbbn9kOOwZVD7ajkrO4x": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
-        "14HvV3oTLqtpL5ZQG_QKzClCjdPBC6-rT": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1wjpYvZEcuq3QDoE6pALOfrbFPixjkacr": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "133jZM2PQNN2X15quSzZVDaZoTZH0zIY2": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1aUCFy_7NJLxPpERuCvt0vAppgB7Crn5J": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
@@ -334,9 +337,7 @@
         "1thrSblV4folkaFO7TeSvco84GRvQbVsi": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1NQeI5PZVYIGfEvj9vf9MQNaXQZ_Uh1fW": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1bCyTwoTsAAsdB0ChKX8N4kZASinBWQAP": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
-        "11nHY-cc5-iPlsKaTzyPsF-QpD1Cp9ZrF": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1YiqpnyWVFdYHPagAQrwzWr7mWYB9Hxzm": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
-        "1aUYOgASRqrEDGazI5euuQCZiMUVx2I3I": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." },
         "1tnZsHr91xZnjf53VcCEiBsC_vV39mAEt": { "reviewStatus": "blocked", "reason": "New Tigers import; image description awaiting review." }
       }
     },
@@ -529,18 +530,11 @@
         "1GJmgIfkpet2mTggc_ObqG8sZDujBBdAP": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
         "1C8gIHP8IWY6sqZUIkkpvNC7Pbl8yj-91": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
         "1XmA596xCcYB_oo9KNo3OUhXd9BcksUIR": { "reviewStatus": "approved", "alt": "Rows of orange rock spires fill a broad canyon amid dark green pines." },
-        "1Y0E3tcwKe5FgRQbTRxFwQ57XTj_SdoOp": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "1jEsEKMRtjI_C-_SaEFTSmiIq151g7QCW": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
         "1Qgd8shbb-JsdEJOyKf3baQEL_VasKG_d": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
         "1r-bZwnnhbMA1c0mUcuSqlgBgvDSnbRTa": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
         "1TGym3fIKeuO6MPdVaZGT66Y-Uyk-9Nld": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "1BevHmRwtKPPPHgwToVomCihvHTkspPEE": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "1MokETfydNGPP5GvgbmGN8t079fnVoZmS": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
         "1Jv4SCjP7y5mqfMO81RLEPWIDW3ug0lkV": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "10tW2AN8Usro5Zu7yZMtUoAud7dAlUY9l": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "1WsKa9hLdhUHUvs0M9MJ7e0rShKkv_G6i": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "11GWhMXFjGTy2k-O3TJTKAOrgWfyidfDc": { "reviewStatus": "blocked", "reason": "Image description awaiting review." },
-        "1FS9cgwY1ClbCHKs2KedSNRzi8bGd1tH6": { "reviewStatus": "blocked", "reason": "Image description awaiting review." }
+        "11GWhMXFjGTy2k-O3TJTKAOrgWfyidfDc": { "reviewStatus": "blocked", "reason": "Image description awaiting review." }
       }
     },
     "1MkQ76feFLKm7dxw4fOUjzwZEjEJzm3Ez": {

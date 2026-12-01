@@ -104,7 +104,6 @@ function SplitFlapText({ text }: { text: string }) {
         {words.map((word, wordIndex) => (
           <span key={wordIndex} className="split-flap-word">
             {Array.from(word, (letter, index) => <SplitFlapTile key={index} letter={letter} />)}
-            {wordIndex < words.length - 1 && <SplitFlapTile />}
           </span>
         ))}
       </span>
@@ -112,15 +111,13 @@ function SplitFlapText({ text }: { text: string }) {
   );
 }
 
-function SplitFlapTile({ letter }: { letter?: string }) {
+function SplitFlapTile({ letter }: { letter: string }) {
   return (
     <span className="split-flap-tile" data-letter={letter}>
       <span className="split-flap-half split-flap-top" data-glyph={letter} />
       <span className="split-flap-half split-flap-bottom" data-glyph={letter} />
-      {letter && <>
-        <span className="split-flap-half split-flap-fall" />
-        <span className="split-flap-half split-flap-land" />
-      </>}
+      <span className="split-flap-half split-flap-fall" />
+      <span className="split-flap-half split-flap-land" />
     </span>
   );
 }

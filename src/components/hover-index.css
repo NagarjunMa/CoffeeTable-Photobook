@@ -1,15 +1,20 @@
-main > .hover-index {
+main > section.hover-index {
   --index-ink: #f2f0e8;
   --index-muted: #a6a398;
+  display: grid;
+  align-items: center;
+  block-size: auto;
   min-block-size: 100svh;
-  padding-block: clamp(72px, 9vw, 128px) clamp(48px, 8vw, 104px);
+  padding-block: clamp(72px, 9svh, 104px);
   scroll-margin-top: 10px;
   background: #171715;
   color: var(--index-ink);
 }
 
-.hover-index > .wrap > h2 {
-  margin: 0 0 clamp(32px, 6vw, 76px);
+main > section.hover-index > .wrap { block-size: auto; }
+
+.hover-index-contents > h2 {
+  margin: 0 0 16px;
   color: var(--index-muted);
   font-size: 16px;
   font-weight: 400;
@@ -17,8 +22,7 @@ main > .hover-index {
 
 .hover-index-layout {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 5vw, 72px);
 }
 
@@ -29,7 +33,7 @@ main > .hover-index {
   min-block-size: 44px;
   padding: 2px 0;
   color: color-mix(in srgb, var(--index-muted), var(--index-ink) var(--index-light, 0%));
-  font-size: clamp(28px, 4vw, 58px);
+  font-size: clamp(23px, 2.35vw, 34px);
   line-height: 1.05;
   letter-spacing: -.035em;
   overflow-wrap: anywhere;
@@ -45,7 +49,8 @@ main > .hover-index {
 .hover-index-frame {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
   overflow: clip;
   border-radius: 12px;
   background: #242420;
@@ -65,57 +70,32 @@ main > .hover-index {
 .hover-index-photo[data-previous] { z-index: 1; visibility: visible; }
 .hover-index-photo[data-current] { z-index: 2; visibility: visible; }
 .hover-index-photo[data-current][data-wipe] { animation: hover-index-wipe 480ms cubic-bezier(.30,.90,.10,1) both; }
-.hover-index-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hover-index-photo:is([data-destination="somanthpur"], [data-destination="ring-of-kerry"]) img { object-fit: cover; }
+.hover-index-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @keyframes hover-index-wipe {
   from { clip-path: inset(var(--wipe-inset)); }
   to { clip-path: inset(0); }
 }
 
-.hover-index-preview .photobook-selection {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  padding-block-start: 16px;
-}
+@media (min-width: 768px) {
+  .hover-index-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 
-.hover-index-preview .photobook-selection h3 { margin: 0; font-size: 18px; font-weight: 400; }
-.hover-index-preview .photobook-selection p { margin: 2px 0 0; color: var(--index-muted); font-size: 13px; }
+  .hover-index-contents {
+    display: grid;
+    /* Balance the title above the list so both columns share a centerline. */
+    grid-template-rows: 1fr auto 1fr;
+    align-items: start;
+    justify-self: center;
+    max-inline-size: 100%;
+  }
 
-.hover-index-actions,
-.hover-index-step {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.hover-index-actions button {
-  display: inline-flex;
-  min-height: 44px;
-  min-width: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid #666459;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.hover-index-actions button:hover { background: #35342e; }
-.hover-index-open { padding: 0 12px; font-size: 14px; }
-
-@media (min-width: 768px) and (min-height: 600px) {
-  .hover-index-preview { position: sticky; inset-block-end: 24px; }
+  .hover-index-contents > h2 { align-self: end; }
+  .hover-index-list { grid-row: 2; }
+  .hover-index-frame { align-self: center; }
 }
 
 @media (max-width: 767px) {
-  .hover-index-layout { grid-template-columns: 1fr; }
-  .hover-index-list a { font-size: clamp(27px, 7vw, 36px); }
+  .hover-index-list a { font-size: clamp(23px, 5.8vw, 28px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

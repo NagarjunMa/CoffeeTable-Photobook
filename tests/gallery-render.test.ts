@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CollectionGallery } from "../src/components/collection-gallery";
 import { collections } from "../src/data/collections";
+import generatedCollections from "../src/data/generated/collections.json";
 import type { Collection, PortfolioImage } from "../src/data/types";
 
 const photo: PortfolioImage = {
@@ -19,7 +20,9 @@ const render = (collection: Collection) => renderToStaticMarkup(createElement(Co
 test("the synced Tigers album keeps its authored introduction without creating a duplicate", () => {
   const tigers = collections.filter((collection) => collection.slug === "tigers");
   assert.equal(tigers.length, 1);
-  assert.equal(tigers[0].images.length, 17);
+  const synced = generatedCollections.find((collection) => collection.slug === "tigers");
+  assert.ok(synced);
+  assert.deepEqual(tigers[0].images.map(photo => photo.id), synced.images.map(photo => photo.id));
   assert.equal(tigers[0].location, "Indian Tiger Reserves");
   assert.equal(tigers[0].introArtworkType, "illustration");
   assert.equal(tigers[0].mapPoster?.src, "/intro-art/tigers-line-poster.webp");
@@ -67,9 +70,9 @@ test("a collection with only an authored note gives that note a reading section"
   const note = "An early-fall weekend by the coast, with fog on the forest roads.";
   const html = render({ ...base, note, images: [photo], coverImages: [photo] });
   const story = html.slice(html.indexOf('class="personal-story"'), html.indexOf('class="collection-gallery"'));
-  assert.match(story, /Notes from Test book/);
+  assert.match(story, /aria-label="Test book story"/);
   assert.ok(story.includes(note));
-  assert.doesNotMatch(story, /My first visit/);
+  assert.doesNotMatch(story, /<h2|The experience|Notes from/);
 });
 
 test("the introduction appears only in the story alongside the personal experience", () => {

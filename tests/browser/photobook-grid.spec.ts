@@ -23,7 +23,7 @@ for (const [width, columns] of [[390, 2], [820, 3], [1440, 4]]) {
     await expect(page.locator(".collection-loading-screen")).toBeHidden();
     const grid = page.locator(".photobook-grid");
     const tiles = grid.locator(".exhibition-frame");
-    await expect(tiles).toHaveCount(30);
+    await expect(tiles).toHaveCount(collections.find(collection => collection.slug === "bryce-national-park")!.images.length);
     const sizes = await tiles.evaluateAll(items => items.map(item => {
       const { x, y, width, height } = item.getBoundingClientRect();
       return { x, y, width, height };

@@ -52,6 +52,8 @@ function galleryOrder(collection: Collection) {
 export function CollectionGallery({ collection }: { collection: Collection }) {
   const scope = useRef<HTMLElement>(null);
   const loadingScreen = useRef<HTMLDivElement>(null);
+  const playedOpening = useRef(false);
+  const [titleReady, setTitleReady] = useState(false);
   const [loadingPhase, setLoadingPhase] = useState<"loading" | "slow" | "ready">(
     collection.images.length > 0 ? "loading" : "ready",
   );
@@ -75,11 +77,140 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
     (collection.location !== collection.title ? collection.location : undefined);
   const note = collection.note.startsWith("A field study from ") ? "" : collection.note;
   const experience = collection.experience ?? (note ? {
-    title: `Notes from ${collection.title}`,
-    subtitle: undefined,
     paragraphs: [note],
   } : undefined);
   const storyLead = collection.experience && !collection.experience.paragraphs.includes(note) ? note : "";
+
+  useGSAP(() => {
+    if (loadingPhase !== "ready") return;
+    const opening = scope.current?.querySelector<HTMLElement>(".collection-opening");
+    const band = opening?.querySelector<HTMLElement>(".collection-opening-stage");
+    const slot = opening?.querySelector<HTMLElement>(".collection-preview-stage");
+    const media = slot?.querySelector<HTMLElement>(".collection-breakout-media");
+    const picture = media?.querySelector("img");
+    if (!opening || !band || !slot || !media || !picture?.naturalWidth ||
+        window.location.hash || document.documentElement.dataset.motion === "off") {
+      setTitleReady(true);
+      return;
+    }
+
+    const responsive = gsap.matchMedia();
+    responsive.add({
+      desktop: "(min-width: 900px) and (min-height: 620px)",
+      compact: "(max-width: 899px), (max-height: 619px)",
+      reduce: "(prefers-reduced-motion: reduce)",
+    }, (context) => {
+      if (context.conditions?.reduce) {
+        setTitleReady(true);
+        return;
+      }
+      const root = document.documentElement;
+      const desktop = Boolean(context.conditions?.desktop);
+      const scrollPosition = { value: 0 };
+      let entrance: gsap.core.Tween | undefined;
+      let trigger: ScrollTrigger | undefined;
+      let revealProgress = 0;
+      let entering = false;
+      let geometry: { x: number; y: number; w: number; h: number; width: number; height: number };
+      const ratio = Number(picture.getAttribute("width")) / Number(picture.getAttribute("height"));
+
+      function clearMask() {
+        delete opening!.dataset.breakoutCover;
+        for (const property of ["left", "top", "width", "height", "clip-path"]) media!.style.removeProperty(property);
+        for (const property of ["width", "height", "transform"]) picture!.style.removeProperty(property);
+      }
+
+      function draw(progress: number) {
+        revealProgress = progress;
+        if (progress <= 0.001) {
+          clearMask();
+          return;
+        }
+        const { x, y, w, h, width, height } = geometry;
+        const left = x * (1 - progress);
+        const top = y * (1 - progress);
+        const clipWidth = gsap.utils.interpolate(w, width, progress);
+        const clipHeight = gsap.utils.interpolate(h, height, progress);
+        const imageWidth = Math.max(width, height * ratio);
+        const imageHeight = imageWidth / ratio;
+        const scale = Math.max(clipWidth / imageWidth, clipHeight / imageHeight);
+
+        opening!.dataset.breakoutCover = "";
+        Object.assign(media!.style, {
+          left: `${-x}px`, top: `${-y}px`, width: `${width}px`, height: `${Math.max(height, y + h)}px`,
+          clipPath: `inset(${top}px ${width - left - clipWidth}px ${Math.max(height, y + h) - top - clipHeight}px ${left}px round ${14 * (1 - progress)}px)`,
+        });
+        Object.assign(picture!.style, {
+          width: `${imageWidth}px`, height: `${imageHeight}px`,
+          transform: `translate3d(${left + (clipWidth - imageWidth * scale) / 2}px, ${top + (clipHeight - imageHeight * scale) / 2}px, 0) scale(${scale})`,
+        });
+      }
+
+      function measure() {
+        const surface = band!.getBoundingClientRect();
+        const frame = slot!.getBoundingClientRect();
+        geometry = {
+          x: frame.left - surface.left, y: frame.top - surface.top,
+          w: frame.width, h: frame.height, width: surface.width, height: Math.min(surface.height, window.innerHeight),
+        };
+        draw(revealProgress);
+      }
+
+      const start = context.add("startOpening", () => {
+        if (root.classList.contains("portfolio-intro-active")) return;
+        introObserver.disconnect();
+        if (desktop) opening.dataset.breakoutScroll = "";
+        measure();
+        if (desktop) {
+          trigger = ScrollTrigger.create({
+            trigger: opening, start: "top top", end: () => `+=${geometry.height}`,
+            scrub: 0.22,
+            animation: gsap.to(scrollPosition, {
+              value: 1, ease: "power3.out", paused: true,
+              onUpdate: () => { if (!entering) draw(scrollPosition.value); },
+            }),
+          });
+        }
+        if (playedOpening.current || opening.getBoundingClientRect().top < -80) {
+          draw(scrollPosition.value);
+          setTitleReady(true);
+          return;
+        }
+
+        playedOpening.current = true;
+        entering = true;
+        opening.dataset.breakout = "running";
+        draw(1);
+        const entrancePosition = { value: 1 };
+        entrance = gsap.to(entrancePosition, {
+          value: 0, delay: 0.24, duration: 1.12, ease: "power3.inOut",
+          onUpdate: () => draw(entrancePosition.value),
+          onComplete: () => {
+            entering = false;
+            draw(scrollPosition.value);
+            delete opening.dataset.breakout;
+            setTitleReady(true);
+          },
+        });
+      });
+      const introObserver = new MutationObserver(() => start());
+      introObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
+      const resize = new ResizeObserver(measure);
+      resize.observe(band);
+      resize.observe(slot);
+      start();
+      return () => {
+        introObserver.disconnect();
+        resize.disconnect();
+        entrance?.kill();
+        trigger?.kill();
+        delete opening.dataset.breakout;
+        delete opening.dataset.breakoutScroll;
+        clearMask();
+      };
+    });
+    return () => responsive.revert();
+  }, { scope, dependencies: [loadingPhase], revertOnUpdate: true });
 
   useGSAP(() => {
     if (loadingPhase !== "ready" || document.documentElement.dataset.motion === "off") return;
@@ -203,38 +334,43 @@ export function CollectionGallery({ collection }: { collection: Collection }) {
       <noscript><style>{".collection-loading-screen { display: none; }"}</style></noscript>
       <section ref={scope} className="photobook-journal">
         <article className="hero collection-opening" aria-labelledby={`title-${collection.slug}`}>
-          <div className="wrap">
-            <div className="collection-topline">
-              <a href={`/#city-${collection.slug}`} className="collection-index editorial-link"><ArrowLeft size={16} aria-hidden="true" /> All photobooks</a>
-              <p>Volume {String(currentCollectionIndex + 1).padStart(2, "0")} / {String(collections.length).padStart(2, "0")}</p>
-            </div>
-            <div className="collection-opening-spread">
-              <div className="collection-opening-copy">
-                <DestinationTitle id={`title-${collection.slug}`} title={collection.title} location={location} ready={loadingPhase === "ready"} />
-                <div className="collection-actions btn-row">
-                  <a className="btn btn--primary" href={`#gallery-${collection.slug}`}>See photographs <ArrowDown className="m-arrow" size={18} aria-hidden="true" /></a>
-                  {experience && <a className="link" aria-label="Read the story" href={`#experience-${collection.slug}`}>Read the story</a>}
-                </div>
+          <div className="collection-opening-stage">
+            <div className="wrap">
+              <div className="collection-topline">
+                <a href={`/#city-${collection.slug}`} className="collection-index editorial-link"><ArrowLeft size={16} aria-hidden="true" /> All photobooks</a>
+                <p>Volume {String(currentCollectionIndex + 1).padStart(2, "0")} / {String(collections.length).padStart(2, "0")}</p>
               </div>
-              {previewImage && <figure className="collection-preview" style={{ "--preview-ratio": photoRatio(previewImage) } as CSSProperties}>
-                <div className="collection-preview-stage group">
-                  <PortfolioPhoto photo={previewImage} sizes="(min-width: 1024px) 50vw, 90vw" className="collection-preview-photo" loading="eager" fetchPriority="high" />
-                  <button type="button" className="photo-open" data-open-photo aria-label={`Open ${previewImage.alt} full screen`} onClick={event => openLightbox(previewIndex, event.currentTarget)} />
+              <div className="collection-opening-spread">
+                <div className="collection-opening-copy">
+                  <DestinationTitle id={`title-${collection.slug}`} title={collection.title} location={location} ready={titleReady} />
+                  <div className="collection-actions btn-row">
+                    <a className="btn btn--primary" href={`#gallery-${collection.slug}`}>See photographs <ArrowDown className="m-arrow" size={18} aria-hidden="true" /></a>
+                    {experience && <a className="link" aria-label="Read the story" href={`#experience-${collection.slug}`}>Read the story</a>}
+                  </div>
                 </div>
-              </figure>}
+                {previewImage && <figure className="collection-preview" style={{ "--preview-ratio": photoRatio(previewImage) } as CSSProperties}>
+                  <div className="collection-preview-stage group">
+                    <div className="collection-breakout-media">
+                      <PortfolioPhoto photo={previewImage} sizes="(min-width: 1024px) 50vw, 90vw" className="collection-preview-photo" loading="eager" fetchPriority="high" />
+                    </div>
+                    <button type="button" className="photo-open" data-open-photo aria-label={`Open ${previewImage.alt} full screen`} onClick={event => openLightbox(previewIndex, event.currentTarget)} />
+                  </div>
+                </figure>}
+              </div>
             </div>
           </div>
         </article>
 
-        {experience && <section className="personal-story" data-card-expand aria-labelledby={`experience-${collection.slug}`}>
+        {experience && <section id={`experience-${collection.slug}`} className="personal-story" data-card-expand
+          aria-labelledby={collection.experience ? `story-title-${collection.slug}` : undefined}
+          aria-label={collection.experience ? undefined : `${collection.title} story`}>
           <div className="wrap personal-story-spread">
-            <header className="personal-story-heading" data-expand-heading>
-              <p className="section-label">The experience</p>
-              <h2 id={`experience-${collection.slug}`}>{experience.title}</h2>
-              {experience.subtitle && <p>{experience.subtitle}</p>}
-            </header>
+            {collection.experience && <header className="personal-story-heading" data-expand-heading>
+              <h2 id={`story-title-${collection.slug}`}>{collection.experience.title}</h2>
+              {collection.experience.subtitle && <p>{collection.experience.subtitle}</p>}
+            </header>}
             {storyLead && <p className="personal-story-lead">{storyLead}</p>}
-            <div className="personal-story-columns">
+            <div className={experience.paragraphs.length >= 4 ? "personal-story-prose personal-story-prose--columns" : "personal-story-prose"}>
               {experience.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
           </div>

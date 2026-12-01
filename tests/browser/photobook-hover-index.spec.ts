@@ -7,24 +7,32 @@ test("hover highlights destinations and wipes to the specified photographs", asy
   await page.goto("/#work");
   const contents = page.getByRole("navigation", { name: "Destination contents" });
   const frame = page.locator(".hover-index-frame");
+  await expect(page.locator("#work .photobook-selection")).toHaveCount(0);
   await expect(frame).toBeInViewport({ ratio: 0.99 });
   const box = (await frame.boundingBox())!;
-  expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(.01);
+  const listBox = (await contents.boundingBox())!;
+  const sectionBox = (await page.locator("#work").boundingBox())!;
+  const center = (bounds: { y: number; height: number }) => bounds.y + bounds.height / 2;
+  expect(Math.abs(center(box) - center(listBox))).toBeLessThan(1);
+  expect(Math.abs(center(listBox) - center(sectionBox))).toBeLessThan(1);
+  expect(listBox.y - sectionBox.y).toBeGreaterThanOrEqual(72);
+  expect(Math.abs(box.width / box.height - 4 / 3)).toBeLessThan(.01);
   const covers = [
-    ["maine", "da86ca02-ce72-42f0-8d8a-63e3e8297f01", "contain"],
-    ["tigers", "7f182e8c-f6d1-4fd7-efb3-9b6f41861601", "contain"],
-    ["washington", "952793a7-5daf-4e2e-9712-fd82dec03801", "contain"],
-    ["bhutan", "1d1e3441-de99-4536-7978-77814ed5a201", "contain"],
-    ["somanthpur", undefined, "cover"],
-    ["ring-of-kerry", "018632e9-b49f-4974-3ca3-6bec7f0d7d01", "cover"],
+    ["maine", "da86ca02-ce72-42f0-8d8a-63e3e8297f01"],
+    ["tigers", "7f182e8c-f6d1-4fd7-efb3-9b6f41861601"],
+    ["washington", "952793a7-5daf-4e2e-9712-fd82dec03801"],
+    ["bhutan", "1d1e3441-de99-4536-7978-77814ed5a201"],
+    ["somanthpur"],
+    ["ring-of-kerry", "018632e9-b49f-4974-3ca3-6bec7f0d7d01"],
   ] as const;
-  for (const [slug, id, fit] of covers) {
+  await expect(frame.locator('[data-current][data-destination="hampi"] img')).toHaveCSS("object-fit", "cover");
+  for (const [slug, id] of covers) {
     const row = contents.locator(`a[href="/series/${slug}"]`);
     await row.hover();
     await expect(row).toHaveAttribute("aria-current", "location");
     const current = frame.locator(`[data-current][data-destination="${slug}"] img`);
     if (id) await expect(current).toHaveAttribute("src", new RegExp(id));
-    await expect(current).toHaveCSS("object-fit", fit);
+    await expect(current).toHaveCSS("object-fit", "cover");
     const image = (await frame.locator("[data-current] img").boundingBox())!;
     expect([image.width, image.height]).toEqual([box.width, box.height]);
     const next = (await frame.boundingBox())!;
@@ -38,7 +46,7 @@ test("hover highlights destinations and wipes to the specified photographs", asy
     .toHaveAttribute("src", /da86ca02-ce72-42f0-8d8a-63e3e8297f01/);
 });
 
-test("contents keyboard navigation and rapid arrows retain the requested destination", async ({page})=>{
+test("the destination list supports keyboard browsing and opening", async ({page})=>{
   await page.goto('/#work');
   await expect(page.locator('.portfolio-intro')).toBeHidden();
   const contents=page.getByRole('navigation',{name:'Destination contents'});
@@ -48,12 +56,13 @@ test("contents keyboard navigation and rapid arrows retain the requested destina
   await page.keyboard.press('End');
   await expect(contents.getByRole('link').last()).toBeFocused();
   await page.keyboard.press('Home');
-  await expect(page.locator('.photobook-selection h3')).toHaveText('Hampi');
-  const next=page.getByRole('button',{name:'Next photobook',exact:true});
-  await next.click();
-  await next.click();
-  await expect(page.locator('.photobook-selection h3')).toHaveText('New York');
-  await page.getByRole('button',{name:'Preview New York photobook'}).click();
+  await expect(contents.getByRole('link',{name:'Hampi',exact:true})).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  const destination=contents.getByRole('link',{name:'New York',exact:true});
+  await expect(destination).toBeFocused();
+  await expect(destination).toHaveAttribute('aria-current','location');
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog').getByRole('heading',{name:'New York',exact:true})).toBeVisible();
 });
 
@@ -61,6 +70,7 @@ for (const width of [390,1440]) {
   test(`every destination opens its own photo-and-story preview at ${width}px`,async ({page})=>{
     await page.setViewportSize({width,height:1000});
     await page.goto('/#work');
+    await expect(page.locator('.hover-index-frame')).toHaveCSS('aspect-ratio', '4 / 3');
     const contents=page.getByRole('navigation',{name:'Destination contents'});
     for (const collection of collections) {
       const opener=contents.getByRole('link',{name:collection.title,exact:true});
@@ -121,7 +131,7 @@ test('reduced motion, a narrow screen, and a short window retain accessible prev
 
 test('a reduced-motion change during opening keeps the preview usable',async ({page})=>{
   await page.goto('/#work');
-  const opener=page.getByRole('button',{name:'Preview Hampi photobook'});
+  const opener=page.getByRole('navigation',{name:'Destination contents'}).getByRole('link',{name:'Hampi',exact:true});
   await opener.click();
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.getByRole('dialog').getByRole('link',{name:'Open Hampi collection'})).toBeVisible();

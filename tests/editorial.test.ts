@@ -165,7 +165,7 @@ test("checked-in editorial accounts for every synced image without fabricating a
     }
   }
   assert.equal(drafts, 41);
-  assert.equal(blocked, 208);
+  assert.equal(blocked, 202);
   assert.equal(approved, 5);
   const warnings: string[] = [];
   const resolved = applyEditorialOverrides(generated as Collection[], local,

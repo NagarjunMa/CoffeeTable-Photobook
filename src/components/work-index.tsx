@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent, PointerEvent } from "react";
@@ -21,7 +21,6 @@ export function WorkIndex() {
   const [active, setActive] = useState(0);
   const [detail, setDetail] = useState<number | null>(null);
   const [shown, setShown] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null });
-  const selected = volumes[active];
 
   const reveal = useCallback((index: number) => {
     if (index === active) {
@@ -85,58 +84,43 @@ export function WorkIndex() {
 
   return <section id="work" ref={section} className="photobook-library hover-index" aria-labelledby="photobooks-heading">
     <div className="wrap">
-      <h2 id="photobooks-heading">Photobooks</h2>
       <div className="hover-index-layout">
-        <nav className="hover-index-list" aria-label="Destination contents" onPointerMove={moveLens} onPointerLeave={() => {
-          links.current.forEach(link => link?.style.removeProperty("--index-light"));
-        }} onKeyDown={event => {
-          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
-          event.preventDefault();
-          const from = links.current.indexOf(document.activeElement as HTMLAnchorElement);
-          const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
-          const next = event.key === "Home" ? 0 : event.key === "End" ? volumes.length - 1 : bounded((from >= 0 ? from : active) + step);
-          links.current[next]?.focus();
-        }}>
-          {volumes.map(({collection}, index) => <Link
-            key={collection.slug}
-            id={`city-${collection.slug}`}
-            ref={element => { links.current[index] = element; }}
-            href={`/series/${collection.slug}`}
-            aria-current={active === index ? "location" : undefined}
-            onPointerEnter={event => { if (event.pointerType !== "touch") setActive(index); }}
-            onFocus={() => setActive(index)}
-            onClick={event => onDestinationClick(event, index)}
-          >{collection.title}<ArrowUpRight size={19} aria-hidden="true" /></Link>)}
-        </nav>
-        <div className="hover-index-preview">
-          <div className="hover-index-frame" ref={frame} data-wipe={shown.previous !== null && shown.current < shown.previous ? "up" : "down"}>
-            {volumes.map(({collection, cover}, index) => {
-              const current = shown.current === index;
-              return <div key={collection.slug} className="hover-index-photo" data-preview-index={index} data-destination={collection.slug}
-                data-current={current || undefined} data-previous={shown.previous === index || undefined}
-                data-wipe={current && shown.previous !== null || undefined} inert={!current}>
-                {cover
-                  ? <PortfolioPhoto photo={cover} sizes="(min-width: 1440px) 680px, (min-width: 768px) 52vw, 92vw"
-                      onLoad={() => reveal(index)} onError={() => reveal(index)} />
-                  : <p>Photographs in preparation</p>}
-              </div>;
-            })}
-          </div>
-          <div className="photobook-selection">
-            <div className="photobook-selection-copy">
-              <h3>{selected.collection.title}</h3>
-              <p>{selected.count}</p>
-            </div>
-            <div className="hover-index-actions">
-              <button type="button" className="hover-index-open" aria-label={`Preview ${selected.collection.title} photobook`} onClick={event => open(active, event.currentTarget)}>
-                Preview photobook <ArrowUpRight size={16} aria-hidden="true" />
-              </button>
-              <div className="hover-index-step" role="group" aria-label="Browse photobooks">
-                <button type="button" aria-label="Previous photobook" onClick={() => setActive(index => bounded(index - 1))}><ArrowLeft size={17} aria-hidden="true" /></button>
-                <button type="button" aria-label="Next photobook" onClick={() => setActive(index => bounded(index + 1))}><ArrowRight size={17} aria-hidden="true" /></button>
-              </div>
-            </div>
-          </div>
+        <div className="hover-index-contents">
+          <h2 id="photobooks-heading">Photobooks</h2>
+          <nav className="hover-index-list" aria-label="Destination contents" onPointerMove={moveLens} onPointerLeave={() => {
+            links.current.forEach(link => link?.style.removeProperty("--index-light"));
+          }} onKeyDown={event => {
+            if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const from = links.current.indexOf(document.activeElement as HTMLAnchorElement);
+            const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+            const next = event.key === "Home" ? 0 : event.key === "End" ? volumes.length - 1 : bounded((from >= 0 ? from : active) + step);
+            links.current[next]?.focus();
+          }}>
+            {volumes.map(({collection}, index) => <Link
+              key={collection.slug}
+              id={`city-${collection.slug}`}
+              ref={element => { links.current[index] = element; }}
+              href={`/series/${collection.slug}`}
+              aria-current={active === index ? "location" : undefined}
+              onPointerEnter={event => { if (event.pointerType !== "touch") setActive(index); }}
+              onFocus={() => setActive(index)}
+              onClick={event => onDestinationClick(event, index)}
+            >{collection.title}<ArrowUpRight size={19} aria-hidden="true" /></Link>)}
+          </nav>
+        </div>
+        <div className="hover-index-frame" ref={frame} data-wipe={shown.previous !== null && shown.current < shown.previous ? "up" : "down"}>
+          {volumes.map(({collection, cover}, index) => {
+            const current = shown.current === index;
+            return <div key={collection.slug} className="hover-index-photo" data-preview-index={index} data-destination={collection.slug}
+              data-current={current || undefined} data-previous={shown.previous === index || undefined}
+              data-wipe={current && shown.previous !== null || undefined} inert={!current}>
+              {cover
+                ? <PortfolioPhoto photo={cover} sizes="(min-width: 1440px) 680px, (min-width: 768px) 52vw, 92vw"
+                    onLoad={() => reveal(index)} onError={() => reveal(index)} />
+                : <p>Photographs in preparation</p>}
+            </div>;
+          })}
         </div>
       </div>
     </div>

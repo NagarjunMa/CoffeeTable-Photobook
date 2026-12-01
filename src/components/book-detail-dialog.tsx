@@ -38,19 +38,23 @@ export function BookDetailDialog({ collection, opener, onClose }: {
     window.dispatchEvent(new Event("portfolio:scroll-lock"));
     const shell = element.querySelector<HTMLElement>(".book-detail-shell")!;
     const plate = element.querySelector<HTMLElement>(".book-detail-plate")!;
+    const photograph = plate.querySelector(".book-detail-photo");
+    const details = plate.querySelectorAll(".book-author, .book-title-block, .book-plate-footer");
     const copy = element.querySelector<HTMLElement>(".book-detail-copy")!;
     const timeline = gsap.timeline({ paused: true, onReverseComplete: onClose });
     animation.current = timeline;
     if (!motion.matches) {
       timeline.fromTo(shell, { y: 24, scale: 0.98, autoAlpha: 0 }, {
         y: 0, scale: 1, autoAlpha: 1, duration: 0.55, ease: "expo.out",
-      }, 0)
-        .fromTo(plate, { clipPath: "inset(0% 100% 0% 0%)" }, {
-          clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "expo.out",
-        }, 0.08)
-        .fromTo(copy.children, { y: 14, autoAlpha: 0 }, {
+      }, 0);
+      if (photograph) {
+        timeline.fromTo(photograph, { clipPath: "inset(0% 0% 100% 0%)" }, {
+          clipPath: "inset(0% 0% 0% 0%)", duration: 0.62, ease: "power3.inOut",
+        }, 0);
+      }
+      timeline.fromTo([...details, copy], { y: 14, autoAlpha: 0 }, {
           y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.5, ease: "expo.out",
-        }, 0.2);
+        }, photograph ? 0.56 : 0.15);
     }
     const onMotion = () => {
       if (!motion.matches) return;

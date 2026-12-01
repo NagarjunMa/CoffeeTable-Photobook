@@ -304,7 +304,11 @@ body { font-optical-sizing: auto; }
 .portfolio-hero .btn--primary { background: var(--p-inv-ink); color: var(--p-inv-bg); }
 .section-label { margin: 0 0 20px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; text-transform: none; }
 main > section.photobook-journal { height: auto; padding: 0; background: var(--background); color: var(--foreground); }
-.photobook-journal .collection-opening { min-height: 100svh; height: auto; padding: 112px 0 64px; }
+.photobook-journal .collection-opening { height: auto; }
+.collection-opening-stage { position: relative; min-height: 100svh; padding: 112px 0 64px; }
+.collection-opening[data-breakout-scroll] { min-height: 250svh; }
+.collection-opening[data-breakout-scroll] .collection-opening-stage { position: sticky; top: 0; }
+body:has(.collection-opening[data-breakout-scroll]):not(.collection-is-loading) { overflow-x: clip; }
 .collection-topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; font-size: 13px; color: var(--muted); }
 .collection-index { min-height: 44px; gap: 8px; }
 .collection-opening-spread { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 64px; }
@@ -316,6 +320,7 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
   max-inline-size: 100%;
   gap: calc(14em / 46) calc(6em / 46);
 }
+.split-flap-track { column-gap: calc(64em / 46); }
 .split-flap-tile {
   --flap-height: calc(76em / 46);
   --flap-radius: calc(5em / 46);
@@ -369,19 +374,66 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
 .collection-actions { align-items: center; gap: 24px; }
 .collection-actions .link { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; }
 .collection-preview { display: flex; align-items: center; justify-content: flex-end; margin: 0; min-width: 0; width: 100%; }
-.collection-preview-stage { position: relative; width: min(100%, calc(68svh * var(--preview-ratio))); }
-.collection-preview-photo { width: 100%; height: auto; object-fit: contain; }
-.personal-story { padding: 80px 0; background: var(--paper); scroll-margin-top: 72px; }
-.personal-story-spread { display: block; }
-.personal-story-heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 64px; margin-bottom: 40px; align-items: end; }
-.personal-story-heading .section-label { grid-column: 1 / -1; }
-.personal-story-heading h2 { font-size: clamp(32px, 3.5vw, 48px); letter-spacing: -.035em; line-height: 1.12; font-weight: 400; }
-.personal-story-heading > p:not(.section-label) { margin: 24px 0 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
-.personal-story-lead { max-width: 62ch; margin: 0 0 32px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; }
-.personal-story-columns { font-size: 18px; line-height: 1.75; column-count: 2; column-gap: 64px; }
-.personal-story-columns p { margin: 0 0 24px; break-inside: avoid-column; orphans: 3; widows: 3; }
-.personal-story-columns p:first-child { font-size: 22px; line-height: 1.6; letter-spacing: -.015em; }
-.personal-story-columns p:last-child { margin-bottom: 0; }
+.collection-preview-stage { position: relative; width: min(100%, calc(68svh * var(--preview-ratio))); aspect-ratio: var(--preview-ratio); }
+.collection-breakout-media { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 14px; overflow: clip; }
+.collection-preview-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.collection-opening[data-breakout-cover] { z-index: 60; }
+.collection-opening[data-breakout-cover] .collection-breakout-media { z-index: 90; border-radius: 0; overflow: visible; background: var(--background); pointer-events: none; }
+.collection-opening[data-breakout-cover] .collection-preview-photo { max-width: none; transform-origin: top left; }
+.collection-opening[data-breakout-cover] .collection-preview-stage > .photo-open,
+.collection-opening[data-breakout="running"] .collection-opening-copy { visibility: hidden; }
+.personal-story {
+  display: grid;
+  align-items: center;
+  min-block-size: 72svh;
+  padding-block: clamp(64px, 8vw, 120px);
+  background: var(--paper);
+  scroll-margin-top: 72px;
+  text-align: center;
+}
+.personal-story-heading { margin-block-end: clamp(24px, 3vw, 40px); }
+.personal-story-heading h2 {
+  max-inline-size: 18ch;
+  margin-inline: auto;
+  font-family: "Migha Display", Georgia, serif;
+  font-size: clamp(38px, 5.5vw, 78px);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.personal-story-heading > p { margin: 16px 0 0; font-size: 16px; color: var(--muted); line-height: 1.6; }
+.personal-story-lead,
+.personal-story-prose { margin-inline: auto; text-wrap: pretty; }
+.personal-story-prose {
+  display: grid;
+  gap: clamp(20px, 2.5vw, 30px);
+  max-inline-size: 56ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.7;
+}
+.personal-story-lead,
+.personal-story-prose:first-child > p:first-child,
+.personal-story-heading + .personal-story-prose:not(.personal-story-prose--columns) > p:first-child {
+  max-inline-size: 48ch;
+  margin-inline: auto;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.55;
+}
+.personal-story-lead { margin-block-end: clamp(20px, 2.5vw, 30px); }
+@media (min-width: 900px) {
+  .personal-story-prose--columns {
+    display: block;
+    max-inline-size: 1000px;
+    column-count: 2;
+    column-gap: clamp(32px, 5vw, 72px);
+    font-size: clamp(17px, 1.35vw, 18px);
+    line-height: 1.6;
+    text-align: start;
+  }
+  .personal-story-prose--columns p { break-inside: avoid; }
+  .personal-story-prose--columns p + p { margin-block-start: 20px; }
+}
 .collection-gallery { padding: 64px 0; --card-surface: #181817; --card-ink: #f5f2e9; --muted: #c2bfb2; background: var(--card-surface); color: var(--card-ink); }
 .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .gallery-heading h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.035em; font-weight: 400; }
@@ -419,8 +471,6 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
 .book-story-preview > p { font-family: var(--font-text); font-size: 19px; line-height: 1.7; }
 @media (max-width: 1023px) {
   .collection-opening-spread { gap: 32px; }
-  .personal-story-heading { gap: 16px 32px; }
-  .personal-story-columns { column-gap: 40px; }
 }
 @media (max-width: 767px) {
   .portfolio-nav { gap: 16px; }
@@ -432,7 +482,7 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
   .portfolio-hero .portfolio-byline { margin-bottom: 16px; font-size: 13px; }
   .portfolio-hero h1 { font-size: 38px; max-width: 13ch; }
   .portfolio-hero .hero__lead { font-size: 16px; margin: 16px 0; }
-  .photobook-journal .collection-opening { padding: 88px 0 48px; }
+  .collection-opening-stage { padding: 88px 0 48px; }
   .collection-topline { margin-bottom: 24px; }
   .collection-opening-spread { grid-template-columns: 1fr; gap: 24px; }
   .collection-opening .destination-title { font-size: 56px; }
@@ -442,10 +492,6 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
   .collection-actions .btn { width: auto; }
   .collection-preview { justify-content: flex-start; }
   .collection-preview-stage { width: min(100%, calc(36svh * var(--preview-ratio))); }
-  .personal-story { padding: 48px 0; }
-  .personal-story-heading { grid-template-columns: 1fr; margin-bottom: 32px; }
-  .personal-story-columns { font-size: 17px; line-height: 1.75; column-count: 1; }
-  .personal-story-columns p:first-child { font-size: 20px; }
   .gallery-heading { flex-direction: column; align-items: start; gap: 16px; }
   .gallery-heading p { max-width: 34ch; line-height: 1.6; }
   .collection-gallery { padding: 48px 0; }
@@ -462,13 +508,27 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
 }
 
 .portfolio-footer {
-  --card-surface: var(--background);
-  --card-ink: var(--foreground);
-  padding: clamp(52px, 7vw, 104px) 0 clamp(20px, 3vw, 44px);
-  background: var(--card-surface);
-  color: var(--card-ink);
+  position: relative;
+  overflow: clip;
+  padding: clamp(52px, 7vw, 104px) 0 clamp(24px, 4vw, 64px);
+  color: #151515;
+  background: var(--background);
 }
-.portfolio-footer-layout { container-type: inline-size; }
+.portfolio-footer-glow {
+  --footer-glow-center: 127%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 88% 100% at 50% var(--footer-glow-center),
+      rgb(0 0 0 / 53%) 0%,
+      rgb(0 0 0 / 20%) 45%,
+      transparent 79%
+    ),
+    linear-gradient(to top, rgb(0 0 0 / 13%), transparent 55%);
+}
+.portfolio-footer-layout { position: relative; container-type: inline-size; }
 .portfolio-footer-top {
   display: flex;
   flex-wrap: wrap;
@@ -487,12 +547,25 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
 }
 .portfolio-footer-name {
   margin: clamp(24px, 5vw, 72px) 0 0;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
   font-family: "Migha Display", var(--font-portfolio), sans-serif;
-  font-size: min(12.75cqi, 164px);
+  font-size: min(12.9cqi, 166px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -.02em;
   white-space: nowrap;
+}
+.portfolio-footer-wordmark {
+  display: inline-block;
+  letter-spacing: inherit;
+}
+.portfolio-footer-letter {
+  display: inline-block;
+  letter-spacing: inherit;
+  background: linear-gradient(to bottom, #161616 25%, #353535 100%);
+  background-clip: text;
+  color: transparent;
 }
 .portfolio-footer-next {
   display: inline-flex;
@@ -503,7 +576,6 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
   border: 1px solid var(--line);
   line-height: 1.3;
 }
-.portfolio-footer-next span span { display: block; color: var(--p-muted); font-size: 12px; }
 .portfolio-footer-next:hover { background: var(--p-surface); }
 .portfolio-footer-links {
   display: flex;
@@ -511,12 +583,41 @@ main > section.photobook-journal { height: auto; padding: 0; background: var(--b
   gap: 0 28px;
 }
 .portfolio-footer-links a {
+  position: relative;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
+  justify-self: start;
   gap: 8px;
   font-size: 14px;
-  text-underline-offset: 4px;
 }
-.portfolio-footer-links a:hover { text-decoration: underline; }
+.portfolio-footer-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 240ms ease;
+}
+.portfolio-footer-links a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
 .portfolio-footer a:focus-visible { outline-color: currentColor; }
+
+@media (max-width: 600px) {
+  .portfolio-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-basis: 100%;
+    column-gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-footer-links a::after { transition: none; }
+}
+@media (forced-colors: active) {
+  .portfolio-footer-letter { background: none; color: CanvasText; }
+}

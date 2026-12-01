@@ -13,7 +13,7 @@ for (const width of [390, 768, 820, 1024, 1440]) {
       await expect(page.locator(".exhibition-photo")).toHaveCount(collection.images.length);
       const actual = await page.locator(".exhibition-photo").evaluateAll(images => images.map(image => image.getAttribute("src")?.split("/")[3]));
       expect(actual).toEqual(collection.images.map(image => image.cloudflareImageId));
-      const paragraphs = await page.locator(".personal-story-columns p").allTextContents();
+      const paragraphs = await page.locator(".personal-story-prose p").allTextContents();
       expect(paragraphs).toEqual(collection.experience?.paragraphs ?? [collection.note]);
       const image = page.locator(".collection-preview img");
       const bounds = (await image.boundingBox())!;
@@ -23,9 +23,9 @@ for (const width of [390, 768, 820, 1024, 1440]) {
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.getByRole("link", { name: "Read the story", exact: true }).click();
-      const heading = page.locator(".personal-story h2");
-      await expect(heading).toBeInViewport();
-      expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(56);
+      const story = page.locator(".personal-story");
+      await expect(story).toBeInViewport();
+      expect((await story.boundingBox())!.y).toBeGreaterThanOrEqual(56);
     }
   });
 }
@@ -37,7 +37,7 @@ test("the landing opens directly into photography and the collection preview rem
   await expect(page.locator('[aria-hidden="true"].fixed')).toHaveCount(0);
   await page.locator(".portfolio-hero").getByRole("link", { name: "See photobooks" }).click();
   await expect(page.getByRole("heading", { name: "Photobooks", exact: true })).toBeInViewport();
-  await page.getByRole("button", { name: "Preview Hampi photobook", exact: true }).click();
+  await page.getByRole("navigation", { name: "Destination contents" }).getByRole("link", { name: "Hampi", exact: true }).click();
   const preview = page.getByRole("dialog");
   await expect(preview).toBeVisible();
   await preview.getByRole("link", { name: "Open Hampi collection" }).click();
