@@ -65,11 +65,11 @@ test("capture review surfaces", async ({ page }, info) => {
   await page.screenshot({ path: info.outputPath("gallery.png") });
 });
 
-test("intro cannot obscure server content when JavaScript is disabled", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+test("intro cannot obscure server content when JavaScript is disabled", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:3100/");
-  await expect(page.getByRole("heading", { name: "Travel & wildlife photographs." })).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "I am Nagarjun Mallesh, Travel Photographer and aspiring cinematographer" })).toBeVisible();
   await expect(page.locator('[aria-hidden="true"].fixed')).not.toBeVisible();
   await context.close();
 });
@@ -87,13 +87,14 @@ test("keyboard-only browsing reaches a visible gallery frame", async ({ page }) 
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
-test("first keyboard interaction reaches the skip link without an intro gate", async ({ page }) => {
+test("keyboard visitors can dismiss the intro and reach the skip link", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.removeItem("nm-portfolio-intro-played"));
   await page.goto("/");
-  await expect(page.locator('[aria-hidden="true"].fixed')).toHaveCount(0);
+  await expect(page.locator(".portfolio-intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".portfolio-intro")).toBeHidden();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
-  await expect(page.locator('[aria-hidden="true"].fixed')).not.toBeVisible();
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
 });
 
@@ -169,11 +170,9 @@ test("late image decoding cannot overwrite a more recent lightbox selection", as
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   test(`responsive visual check at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
-    await page.goto("/#city-washington");
-    await expect(page.getByRole("dialog").getByRole("heading", { name: "Washington", exact: true })).toBeVisible();
-    await expect.poll(() => page.getByRole("dialog").locator(".book-map-image").evaluate((image) => (image as HTMLImageElement).complete)).toBe(true);
-    await page.screenshot({ path: info.outputPath(`map-${width}.png`) });
-    await page.goto("/series/washington");
+    await page.goto("/#work");
+    await page.locator("#city-washington").click();
+    await expect(page).toHaveURL("/series/washington");
     const title = page.locator("h1");
     expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     const preview = await page.locator("article figure img").boundingBox();

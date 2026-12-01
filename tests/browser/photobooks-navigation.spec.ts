@@ -5,11 +5,6 @@ for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/about", "/series/hampi", "/#work"]) {
       await page.goto(route);
-      if (route === "/#work") {
-        await page.locator("#city-hampi").click();
-        await expect(page.getByRole("dialog")).toBeVisible();
-        await page.keyboard.press("Escape");
-      }
       const link = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Photobooks", exact: true });
       await expect(link).toHaveAttribute("href", "/#work");
       await link.click();
@@ -19,3 +14,11 @@ for (const width of [320, 1440]) {
     }
   });
 }
+
+test("All photobooks returns to the last destination without a dialog", async ({ page }) => {
+  await page.goto("/series/ranganathittu");
+  await page.getByRole("link", { name: "All photobooks", exact: true }).click();
+  await expect(page).toHaveURL("/#city-ranganathittu");
+  await expect(page.locator("#city-ranganathittu")).toHaveAttribute("aria-current", "location");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

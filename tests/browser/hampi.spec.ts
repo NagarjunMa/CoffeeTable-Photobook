@@ -1,18 +1,10 @@
 import { test, expect } from "./fixtures";
 
 for (const width of [390, 1440]) {
-  test(`Hampi map opens its complete book with an uncropped lightbox at ${width}px`, async ({ page }, info) => {
+  test(`the index opens the complete Hampi photobook with an uncropped lightbox at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/#city-hampi");
-    await expect(page.getByRole("dialog")).toBeVisible();
-    const panel = page.getByRole("dialog");
-    await panel.getByText("Location & collection details", { exact: true }).click();
-    const map = panel.locator(".book-map-image");
-    await expect.poll(() => map.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    await expect.poll(() => map.evaluate((image) => (image as HTMLImageElement).currentSrc))
-      .toContain(`hampi-${width < 768 ? "mobile" : "desktop"}-`);
-    await page.screenshot({ path: info.outputPath(`hampi-map-${width}.png`) });
-    await panel.getByRole("link", { name: "Open Hampi collection" }).click();
+    await page.goto("/#work");
+    await page.locator("#city-hampi").click();
     await expect(page).toHaveURL(/\/series\/hampi$/);
     await expect(page.locator(".exhibition-frame")).toHaveCount(12);
     const heights = await page.locator(".exhibition-frame").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));

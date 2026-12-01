@@ -42,8 +42,7 @@ test("hover highlights destinations and wipes to the specified photographs", asy
   await contents.getByRole("link", { name: "Maine", exact: true }).hover();
   await expect(frame).toHaveAttribute("data-wipe", "up");
   await contents.getByRole("link", { name: "Maine", exact: true }).click();
-  await expect(page.getByRole("dialog").locator(".book-detail-photo img"))
-    .toHaveAttribute("src", /da86ca02-ce72-42f0-8d8a-63e3e8297f01/);
+  await expect(page).toHaveURL(/\/series\/maine$/);
 });
 
 test("the destination list supports keyboard browsing and opening", async ({page})=>{
@@ -63,11 +62,11 @@ test("the destination list supports keyboard browsing and opening", async ({page
   await expect(destination).toBeFocused();
   await expect(destination).toHaveAttribute('aria-current','location');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog').getByRole('heading',{name:'New York',exact:true})).toBeVisible();
+  await expect(page).toHaveURL('/series/new-york');
 });
 
 for (const width of [390,1440]) {
-  test(`every destination opens its own photo-and-story preview at ${width}px`,async ({page})=>{
+  test(`every destination opens its full photobook at ${width}px`,async ({page})=>{
     await page.setViewportSize({width,height:1000});
     await page.goto('/#work');
     await expect(page.locator('.hover-index-frame')).toHaveCSS('aspect-ratio', '4 / 3');
@@ -75,27 +74,25 @@ for (const width of [390,1440]) {
     for (const collection of collections) {
       const opener=contents.getByRole('link',{name:collection.title,exact:true});
       await opener.click();
-      const dialog=page.getByRole('dialog');
-      await expect(dialog.getByRole('heading',{name:collection.title,exact:true})).toBeVisible();
-      await expect(dialog.getByRole('link',{name:`Open ${collection.title} collection`})).toHaveAttribute('href',`/series/${collection.slug}`);
-      if(collection.experience) await expect(dialog.locator('.book-story-preview')).toContainText(collection.experience.paragraphs[0]);
-      await page.keyboard.press('Escape');
-      await expect(dialog).toHaveCount(0);
-      await expect(opener).toBeFocused();
+      await expect(page).toHaveURL(`/series/${collection.slug}`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(collection.title);
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await page.goBack();
+      await expect(page).toHaveURL('/#work');
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   });
 }
 
-test('history restores the matching photobook preview',async ({page})=>{
+test('history restores the list and full photobook',async ({page})=>{
   await page.goto('/#work');
   const contents=page.getByRole('navigation',{name:'Destination contents'});
   await contents.getByRole('link',{name:'Hampi',exact:true}).click();
-  await expect(page.getByRole('dialog').getByRole('heading',{name:'Hampi',exact:true})).toBeVisible();
+  await expect(page).toHaveURL('/series/hampi');
   await page.goBack();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page).toHaveURL('/#work');
   await page.goForward();
-  await expect(page.getByRole('dialog').getByRole('heading',{name:'Hampi',exact:true})).toBeVisible();
+  await expect(page).toHaveURL('/series/hampi');
 });
 
 test('without JavaScript every destination remains a real gallery link',async ({browser,baseURL})=>{
@@ -110,31 +107,17 @@ test('without JavaScript every destination remains a real gallery link',async ({
   await context.close();
 });
 
-test('reduced motion, a narrow screen, and a short window retain accessible previews',async ({page})=>{
+test('reduced motion, a narrow screen, and a short window retain accessible direct links',async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   for(const viewport of [{width:320,height:844},{width:844,height:390}]){
     await page.setViewportSize(viewport);
     await page.goto('/#city-tigers');
-    const dialog=page.getByRole('dialog');
-    await expect(dialog.getByRole('heading',{name:'Tigers',exact:true})).toBeVisible();
-    expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
-    const open=dialog.getByRole('link',{name:'Open Tigers collection'});
-    await open.scrollIntoViewIfNeeded();
-    await expect(open).toBeInViewport();
+    await expect(page.locator('#city-tigers')).toHaveAttribute('aria-current', 'location');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.locator('#city-tigers').click();
+    await expect(page).toHaveURL('/series/tigers');
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(result.violations).toEqual([]);
-    await page.keyboard.press('Escape');
-    await expect(dialog).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
-});
-
-test('a reduced-motion change during opening keeps the preview usable',async ({page})=>{
-  await page.goto('/#work');
-  const opener=page.getByRole('navigation',{name:'Destination contents'}).getByRole('link',{name:'Hampi',exact:true});
-  await opener.click();
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.getByRole('dialog').getByRole('link',{name:'Open Hampi collection'})).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(opener).toBeFocused();
 });

@@ -8,25 +8,9 @@ const indexCovers: Partial<Record<string, { id: string; alt: string }>> = {
   "ring-of-kerry": { id: "018632e9-b49f-4974-3ca3-6bec7f0d7d01", alt: "A winding road leads to white houses on a sunlit hillside in County Kerry." },
 };
 
-const bindings: Record<string, string> = {
-  hampi: "#9b542c",
-  maine: "#314d43",
-  "new-york": "#283c53",
-  "santa-cruz": "#a34336",
-  washington: "#55435d",
-  tigers: "#666039",
-  bhutan: "#7d3036",
-  ranganathittu: "#31656b",
-};
-
 export function bookPresentation(collection: Collection) {
   const selection = indexCovers[collection.slug];
   const photo = selection && collection.images.find(image => image.cloudflareImageId === selection.id);
   const cover = photo && selection ? { ...photo, alt: selection.alt } : collection.coverImages[0] ?? collection.images[0];
-  return {
-    color: bindings[collection.slug] ?? "#405649",
-    cover,
-    count: collection.images.length ? `${collection.images.length} photographs` : "In preparation",
-    year: collection.year && /\b\d{4}\b/.test(collection.year) ? collection.year : undefined,
-  };
+  return { cover };
 }

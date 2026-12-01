@@ -3,25 +3,6 @@ import type { Route } from "@playwright/test";
 
 const cities = ["maine", "new-york", "santa-cruz", "washington", "hampi"];
 
-test("mobile detail cards retain each map and its attribution", async ({ page }) => {
-  for (const width of [320, 390, 609]) {
-    await page.setViewportSize({ width, height: 844 });
-    for (const city of cities) {
-      await page.goto(`/#city-${city}`);
-      const detail = page.getByRole("dialog");
-      await expect(detail).toBeVisible();
-      await detail.getByText("Location & collection details", { exact: true }).click();
-      const map = detail.locator(".book-map");
-      await map.scrollIntoViewIfNeeded();
-      await expect(map.getByText("OpenStreetMap", { exact: false })).toBeVisible();
-      const bounds = (await map.boundingBox())!;
-      expect(bounds.x).toBeGreaterThanOrEqual(0);
-      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
-      expect(await detail.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-    }
-  }
-});
-
 test("mobile previews keep their dimensions while photographs are delayed", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });

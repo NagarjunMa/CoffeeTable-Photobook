@@ -3,10 +3,9 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEvent, PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import { collections } from "@/data/collections";
 import { bookPresentation } from "@/lib/photobook-presentation";
-import { BookDetailDialog } from "@/components/book-detail-dialog";
 import { PortfolioPhoto } from "@/components/portfolio-photo";
 import "./hover-index.css";
 
@@ -16,10 +15,8 @@ const bounded = (index: number) => ((index % volumes.length) + volumes.length) %
 export function WorkIndex() {
   const section = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [detail, setDetail] = useState<number | null>(null);
   const [shown, setShown] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null });
 
   const reveal = useCallback((index: number) => {
@@ -35,25 +32,11 @@ export function WorkIndex() {
     return () => cancelAnimationFrame(update);
   }, [active, reveal]);
 
-  const open = (index: number, trigger: HTMLElement) => {
-    opener.current = trigger;
-    setActive(index);
-    setDetail(index);
-    history.pushState(history.state, "", `#city-${collections[index].slug}`);
-  };
-
-  const close = useCallback(() => {
-    setDetail(null);
-    history.replaceState(history.state, "", "#work");
-  }, []);
-
   useEffect(() => {
     const restore = () => {
       const index = collections.findIndex(item => `#city-${item.slug}` === location.hash);
-      if (index < 0) { setDetail(null); return; }
-      opener.current = links.current[index];
+      if (index < 0) return;
       setActive(index);
-      setDetail(index);
       section.current?.scrollIntoView({ block: "start", behavior: "instant" });
       window.dispatchEvent(new CustomEvent("portfolio:navigate", { detail: { top: window.scrollY } }));
     };
@@ -74,12 +57,6 @@ export function WorkIndex() {
       const proximity = Math.max(0, 1 - Math.abs(index - cursor) / 2);
       link?.style.setProperty("--index-light", `${Math.pow(proximity, 2) * 100}%`);
     });
-  }
-
-  function onDestinationClick(event: MouseEvent<HTMLAnchorElement>, index: number) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    open(index, event.currentTarget);
   }
 
   return <section id="work" ref={section} className="photobook-library hover-index" aria-labelledby="photobooks-heading">
@@ -105,7 +82,6 @@ export function WorkIndex() {
               aria-current={active === index ? "location" : undefined}
               onPointerEnter={event => { if (event.pointerType !== "touch") setActive(index); }}
               onFocus={() => setActive(index)}
-              onClick={event => onDestinationClick(event, index)}
             >{collection.title}<ArrowUpRight size={19} aria-hidden="true" /></Link>)}
           </nav>
         </div>
@@ -124,6 +100,5 @@ export function WorkIndex() {
         </div>
       </div>
     </div>
-    {detail !== null && <BookDetailDialog key={collections[detail].slug} collection={collections[detail]} opener={opener} onClose={close} />}
   </section>;
 }

@@ -5,7 +5,6 @@ test("the Bryce cover retracts before the split-flap title is revealed", async (
   await page.goto("/#work");
   await page.getByRole("navigation", { name: "Destination contents" })
     .getByRole("link", { name: "Bryce Canyon National Park", exact: true }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "Open Bryce Canyon National Park collection" }).click();
   await expect(page).toHaveURL(/\/series\/bryce-national-park$/);
   const opening = page.locator(".collection-opening");
   const image = opening.locator(".collection-breakout-media");

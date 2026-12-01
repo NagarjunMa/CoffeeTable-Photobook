@@ -44,7 +44,6 @@ main > section.hover-index > .wrap { block-size: auto; }
 .hover-index-list a svg { flex: none; opacity: 0; }
 .hover-index-list a:is([aria-current], :focus-visible) svg { opacity: 1; }
 .hover-index :focus-visible { outline-color: var(--index-ink); }
-.hover-index .book-detail-dialog :focus-visible { outline-color: var(--accent); }
 
 .hover-index-frame {
   position: relative;

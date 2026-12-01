@@ -56,13 +56,9 @@ export function GooeyPreloader() {
     const easeInOut = CustomEase.create("portfolio-intro-in-out", "M0,0 C0.7,0 0.16,1 1,1");
     const easeOut = CustomEase.create("portfolio-intro-out", "M0,0 C0.3,0.9 0.1,1 1,1");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let waitTimer: number | undefined;
-    let finished = false;
 
     const timeline = gsap.timeline({ paused: true, onComplete: finish });
     function finish() {
-      finished = true;
-      window.clearTimeout(waitTimer);
       timeline.kill();
       page.inert = false;
       root.classList.remove("portfolio-intro-active");
@@ -99,24 +95,6 @@ export function GooeyPreloader() {
       }, beat.at);
       timeline.to(counter, { "--intro-travel": (i + 1) / 4, duration: 0.55, ease: easeInOut }, beat.at);
     });
-
-    const hero = content.querySelector<HTMLImageElement>(".portfolio-hero-photo img");
-    if (hero) {
-      let decoded = false;
-      const ready = hero.decode().catch(() => {}).then(() => { decoded = true; });
-      timeline.addPause(2.19, () => {
-        if (decoded) {
-          timeline.play();
-          return;
-        }
-        const resume = () => {
-          window.clearTimeout(waitTimer);
-          if (!finished) timeline.play();
-        };
-        waitTimer = window.setTimeout(resume, 900);
-        void ready.then(resume);
-      });
-    }
 
     timeline.addLabel("reveal", 2.74);
     timeline.to(scene, { "--intro-mask-alpha": 0, duration: 0.4, ease: easeOut }, "reveal");
