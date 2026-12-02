@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./floating-navbar.module.css";
 
 export function SiteHeader({ floating = false }: { floating?: boolean }) {
-  const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -42,7 +40,7 @@ export function SiteHeader({ floating = false }: { floating?: boolean }) {
         {/* Full navigation preserves the existing book deep-link behavior. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/#work" className="editorial-link">Photobooks</a>
-        <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="editorial-link">About</Link>
+        <Link href="/#photography-story" className="editorial-link">About</Link>
       </div>
       <Link href="mailto:nagarjunmallesh@gmail.com" className={floating ? styles.contact : "editorial-link"}>Contact</Link>
     </nav>

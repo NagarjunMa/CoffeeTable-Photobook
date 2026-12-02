@@ -87,7 +87,7 @@ export function SiteFooter({ volume }: {
           <Link href="/#main-content">Home</Link>
           {/* Native hash navigation restores the selected volume. */}
           <a href={booksHref}>Photobooks</a>
-          <Link href="/about">About</Link>
+          <Link href="/#photography-story">About</Link>
           <a href="mailto:nagarjunmallesh@gmail.com">Contact <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
         {volume?.next && <Link href={`/series/${volume.next.slug}`} className="portfolio-footer-next">

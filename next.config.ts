@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  async redirects() {
+    return [{ source: "/about", destination: "/#photography-story", permanent: true }];
+  },
   images: {
     qualities: [75, 100],
     remotePatterns: [
