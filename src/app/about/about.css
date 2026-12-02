@@ -1,0 +1,142 @@
+.about-page > .about-hero.hero {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  height: auto;
+  padding: calc(var(--nav) + 2.5rem) 0 2.5rem;
+  background: var(--background);
+}
+
+.about-page > .about-hero > .wrap,
+.about-page > .about-hero > .wrap > .about-hero-layout {
+  height: auto;
+}
+
+.about-page .about-hero-layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.about-page .about-hero h1 {
+  max-width: 8ch;
+  font-size: clamp(3.25rem, 7.3vw, 7.5rem);
+  font-weight: 500;
+  line-height: .94;
+  letter-spacing: -.06em;
+}
+
+.about-role {
+  max-width: 30ch;
+  margin-block: 1.5rem 1.125rem;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+}
+
+.about-link {
+  align-self: start;
+  justify-self: start;
+  min-height: 44px;
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 4px;
+}
+
+.about-photo {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  background: var(--p-surface);
+}
+
+.about-photo > div,
+.about-photo img {
+  width: 100%;
+  height: 100%;
+}
+
+.about-photo img {
+  object-fit: cover;
+}
+
+.about-page > section.about-story {
+  min-height: 100svh;
+  height: auto;
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
+  background: var(--paper);
+}
+
+.about-page > .about-story > .wrap.about-story-layout {
+  display: grid;
+  height: auto;
+  max-width: 60rem;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.about-story h2 {
+  font-family: "Migha Display", Georgia, serif;
+  font-size: clamp(2.625rem, 6.5vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.about-story-title-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-block: .08em .2em;
+  margin-block: -.08em -.2em;
+}
+
+.about-story-title-word {
+  display: block;
+  letter-spacing: -.035em;
+}
+
+.about-story-text {
+  display: grid;
+  gap: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+.about-story-lead {
+  max-width: 60ch;
+  font-size: clamp(1.1875rem, 1.7vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.about-story-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.about-story-close {
+  max-width: 68ch;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  .about-page > .about-hero.hero {
+    padding-block: calc(var(--nav) + 2rem) 2rem;
+  }
+
+  .about-page .about-hero-layout,
+  .about-story-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .about-story h2 {
+    font-size: clamp(2rem, 10.5vw, 2.625rem);
+  }
+}

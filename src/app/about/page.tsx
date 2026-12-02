@@ -1,47 +1,69 @@
 import type { Metadata } from "next";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { AboutPhotograph } from "@/components/about-photograph";
 import { SiteHeader } from "@/components/site-header";
+import { collections } from "@/data/collections";
+import { AboutStoryTitle } from "./story-title";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Nagarjun Mallesh on family photographs, a childhood image from Badami, and why he makes still images.",
+  description: "Travel photographer Nagarjun Mallesh shares how his dad’s family photographs inspired him to pick up a camera and create his photobooks.",
 };
 
 const paragraphs = [
-  "Ever since I was young, there was a camera in our house. My father photographed my childhood with the patience of someone composing more than a record. He would place my sister and me carefully against a background, balancing us inside the canvas he had already imagined.",
-  "At the time, those instructions felt endless. Years later, while going through family albums, I saw what he was really doing. The photographs did not need an explanation. The place, the people, the innocence, and the background were already in conversation.",
-  "One image from Badami stayed with me. It was made on film, at the right moment, with the family held perfectly inside the frame. That photograph became the quiet push behind my own work.",
-  "I photograph because a still image can freeze a moment without adding noise. It gives the viewer room to enter the place, imagine the air, and feel the story forming silently in their own mind.",
+  "I’m Nagarjun Mallesh, a travel photographer who has spent nearly 10 years behind the camera. My story began when I was a little boy, watching my dad enthusiastically photograph my mom and us. On vacation, he’d have us pose in every corner and capture every moment of my and my siblings’ childhood. I always admired how focused he was, making sure each picture had just the right composition, lighting, and subject placement. This was long before digital cameras came along, when every roll of film mattered.",
+  "When we got a digital camera for the house, I started using the film camera, copying my dad’s style and taking pictures just as he did. As I grew older and photography became a serious passion, I’d look through our family album to see how he captured the perfect moments, from me bowling in the street to candid pictures of my mom. His work inspired me to keep improving.",
+  "For my 18th birthday, my dad gave me a DSLR, and I haven’t looked back since. I’ve traveled across India and to four other countries. With every trip, I discover something new about composition and photography, while my passion for capturing the world through my unique, offbeat perspective grows stronger. I’ve started trends and explored new perspectives not to gain followers, but to become the best photographer I can be.",
+  "I created this photobook to share my work. Just as my dad’s photography inspired me, I hope to inspire someone to travel the world and take pictures not for likes or followers, but for themselves.",
 ];
 
 export default function AboutPage() {
+  const hampi = collections.find((collection) => collection.slug === "hampi");
+  const cover = hampi?.coverImages[0];
+  const photo = cover
+    ? { ...cover, alt: "The stone chariot and temple courtyard in Hampi, in black and white" }
+    : collections[0]?.coverImages[0];
+
   return (
     <>
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="site-gutter page-shell pt-24">
-        <section className="grid gap-10 border-t hairline pb-24 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-16">
-          <div>
-            <h1 className="font-display text-3xl leading-tight md:text-4xl">Nagarjun Mallesh</h1>
-            <p className="mt-3 text-base text-[#5f5c56]">Travel and wildlife photography</p>
+      <main id="main-content" tabIndex={-1} className="about-page">
+        <section className="hero about-hero" aria-labelledby="about-title" data-enter>
+          <div className="wrap">
+            <div className="hero-text about-hero-layout">
+              <div>
+                <h1 id="about-title">Nagarjun Mallesh</h1>
+                <p className="about-role">Travel and wildlife photographer based in Bangalore</p>
+                <a className="btn btn--secondary about-link" href="#photography-story">
+                  Read my story <ArrowDown size={17} aria-hidden="true" />
+                </a>
+              </div>
+              {photo && <AboutPhotograph photo={photo} />}
+            </div>
           </div>
+        </section>
 
-          <div>
-            <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">
-              Why Still Images
-            </h2>
+        <section id="photography-story" className="about-story" aria-labelledby="about-story-title">
+          <div className="wrap about-story-layout">
+            <AboutStoryTitle />
 
-            <div className="mt-8 max-w-[65ch] space-y-6 text-base leading-relaxed text-[#25231f] md:text-xl">
-              {paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <div className="about-story-text">
+              <p className="about-story-lead">{paragraphs[0]}</p>
+              <div className="about-story-columns">
+                <p>{paragraphs[1]}</p>
+                <p>{paragraphs[2]}</p>
+              </div>
+              <p className="about-story-close">{paragraphs[3]}</p>
             </div>
 
             {/* Full navigation lets the scroll controller initialize with the destination hash. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/#work"
-              className="editorial-link mt-10 inline-flex text-base underline underline-offset-4"
+              className="btn btn--secondary about-link"
             >
-              Explore Photobooks
+              Explore photobooks <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </section>
