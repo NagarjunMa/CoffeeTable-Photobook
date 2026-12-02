@@ -8,6 +8,7 @@ export function Hero() {
         <span className="portfolio-hero-role portfolio-hero-line"><span>Travel Photographer</span></span>{" "}
         <span className="portfolio-hero-film portfolio-hero-line"><span>and aspiring cinematographer</span></span>
       </h1>
+      <p className="portfolio-hero-subtext">I’m a Bangalore-based photographer passionate about capturing moments. What began as a hobby has grown into a pursuit of excellence.</p>
       <a className="editorial-link portfolio-hero-action" href="#work">
         See photobooks <ArrowDownRight className="m-arrow" size={18} aria-hidden="true" />
       </a>

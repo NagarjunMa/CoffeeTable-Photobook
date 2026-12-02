@@ -245,8 +245,8 @@ body { font-optical-sizing: auto; }
   position: absolute;
   z-index: 0;
   inset: 56% auto auto 50%;
-  width: min(90%, 1440px, 180svh);
-  aspect-ratio: 1421 / 385;
+  width: min(85%, 970px, 100svh);
+  aspect-ratio: 577 / 389;
   background: url("/assets/nagarjunmallesh-signature.svg") center / contain no-repeat;
   opacity: .11;
   transform: translate(-50%, -50%) rotate(-10deg);
@@ -285,6 +285,13 @@ main > .portfolio-hero.hero > .wrap.portfolio-hero-layout {
   letter-spacing: -.04em;
   line-height: 1.12;
 }
+.portfolio-hero-subtext {
+  max-inline-size: 42ch;
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+}
 .portfolio-hero-action { justify-self: start; min-height: 44px; }
 @media (max-width: 599px) {
   .portfolio-hero-role { font-size: clamp(42px, 13vw, 62px); }
@@ -295,8 +302,11 @@ main > .portfolio-hero.hero > .wrap.portfolio-hero-layout {
   }
   .m-enter:not(.portfolio-intro-active, [data-motion="off"]) .portfolio-hero-role > span { animation-delay: 90ms; }
   .m-enter:not(.portfolio-intro-active, [data-motion="off"]) .portfolio-hero-film > span { animation-delay: 180ms; }
+  .m-enter:not(.portfolio-intro-active, [data-motion="off"]) .portfolio-hero-subtext {
+    animation: portfolio-hero-action-reveal 460ms ease-out 240ms both;
+  }
   .m-enter:not(.portfolio-intro-active, [data-motion="off"]) .portfolio-hero-action:not(:focus-visible) {
-    animation: portfolio-hero-action-reveal 460ms ease-out 260ms both;
+    animation: portfolio-hero-action-reveal 460ms ease-out 310ms both;
   }
 }
 @keyframes portfolio-hero-reveal { from { transform: translateY(125%); } }
